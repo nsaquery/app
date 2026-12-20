@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Data Status{% endblock %}
+{% block content %}
+<section class="data-status">
+  <h1>Data Status</h1>
+  
+  <section class="periods">
+    <h2>Available Reporting Periods</h2>
+    <ul class="period-list">
+      {% for p in available_periods %}
+        <li>{{ p }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="data-notes">
+    <h2>Data Notes</h2>
+    <ul>
+      <li>Data sourced from CMS Federal IDR Public Use Files covering calendar years 2023, 2024, and 2025.</li>
+      <li>Three reporting categories: OON Emergency &amp; Non-Emergency, OON Air Ambulance, QPA and Offers.</li>
+      <li>Beginning with the PUF covering 2025 Q3 and Q4, each dispute line item includes the name of the certified IDR entity.</li>
+      <li>Small cell counts and privacy-protected values may be suppressed in CMS source data.</li>
+      <li>No generative AI is used for statistical calculations.</li>
+    </ul>
+  </section>
+</section>
+
+<footer class="footer">
+  <div class="footer-content">
+    <p>Federal Independent Dispute Resolution Data Query Tool — Data Status</p>
+  </div>
+</footer>
+{% endblock %}

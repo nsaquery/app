@@ -1,0 +1,432 @@
+{
+  "source_page": "https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/independent-dispute-resolution-reports",
+  "generated_utc": "2026-12-20T19:32:54.757731+00:00",
+  "description": "Catalog of CMS Federal IDR Public Use Files and documentation.",
+  "total_entries": 53,
+  "entries": [
+    {
+      "description": "Skip to main content",
+      "url": "https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/independent-dispute-resolution-reports#skipNavTarget",
+      "format": "webpage",
+      "category": "Report",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Policies &amp; Resources",
+      "url": "https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources",
+      "format": "webpage",
+      "category": "Other",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Notices",
+      "url": "https://www.cms.gov/initiatives/no-surprise-billing/overview/notices",
+      "format": "webpage",
+      "category": "Other",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Overview of rules &amp; fact sheets",
+      "url": "https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/overview-rules-fact-sheets",
+      "format": "webpage",
+      "category": "Other",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Provider requirements and resources",
+      "url": "https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/provider-requirements-resources",
+      "format": "webpage",
+      "category": "Other",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Providers: submit a billing complaint",
+      "url": "https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/providers-submit-billing-complaint",
+      "format": "webpage",
+      "category": "Other",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Providers: payment resolution with patients",
+      "url": "https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/providers-payment-resolution-patients",
+      "format": "webpage",
+      "category": "Other",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Plans and issuers requirements and resources",
+      "url": "https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/plans-issuers-requirements-resources",
+      "format": "webpage",
+      "category": "Other",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Independent dispute resolution reports",
+      "url": "https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/independent-dispute-resolution-reports",
+      "format": "webpage",
+      "category": "Report",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Privacy notices for consumers &amp; professionals",
+      "url": "https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/privacy-notices-consumers-professionals",
+      "format": "webpage",
+      "category": "Other",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Engaging in IDR",
+      "url": "https://www.cms.gov/initiatives/no-surprise-billing/overview/engaging-idr",
+      "format": "webpage",
+      "category": "Other",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Contact Us",
+      "url": "https://www.cms.gov/initiatives/no-surprise-billing/overview/contact-us",
+      "format": "webpage",
+      "category": "Other",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR PUF General Information (PDF)",
+      "url": "https://www.cms.gov/files/document/federal-idr-puf-general-information.pdf",
+      "format": "pdf",
+      "category": "PUF",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR Supplemental Tables General Information (PDF)",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-general-information.pdf",
+      "format": "pdf",
+      "category": "Supplemental Tables",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR PUF Data Dictionary (XLSX)",
+      "url": "https://www.cms.gov/files/document/federal-idr-puf-data-dictionary.xlsx",
+      "format": "spreadsheet",
+      "category": "PUF",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR PUF Data Disclaimer\u2014User Agreement (PDF)",
+      "url": "https://www.cms.gov/files/document/federal-idr-puf-data-disclaimer-user-agreement.pdf",
+      "format": "pdf",
+      "category": "PUF",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR PUF for 2025 Q3 (as of July 22, 2026) (ZIP)",
+      "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip",
+      "format": "archive",
+      "category": "PUF",
+      "release_period": "2025 Q3",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR PUF for 2025 Q4 (as of July 22, 2026) (ZIP)",
+      "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+      "format": "archive",
+      "category": "PUF",
+      "release_period": "2025 Q4",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR Supplemental Tables for 2025 Q3 (as of July 22, 2026) (XLSX)",
+      "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q3",
+      "format": "webpage",
+      "category": "Supplemental Tables",
+      "release_period": "2025 Q3",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR Supplemental Tables for 2025 Q4 (as of July 22, 2026) (XLSX)",
+      "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q4",
+      "format": "webpage",
+      "category": "Supplemental Tables",
+      "release_period": "2025 Q4",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Supplemental Background on the Federal IDR PUF, July 1, 2025 - December 31, 2025 (as of July 22, 2026) (PDF)",
+      "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-background-2025-q3-2025-q4",
+      "format": "webpage",
+      "category": "PUF",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR PUF for 2025 Q1 (as of January 21, 2026) (ZIP)",
+      "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q1.zip",
+      "format": "archive",
+      "category": "PUF",
+      "release_period": "2025 Q1",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR PUF for 2025 Q2 (as of January 21, 2026) (ZIP)",
+      "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q2.zip",
+      "format": "archive",
+      "category": "PUF",
+      "release_period": "2025 Q2",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR Supplemental Tables for 2025 Q1 (as of January 21, 2026) (XLSX)",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2025-q1.xlsx",
+      "format": "spreadsheet",
+      "category": "Supplemental Tables",
+      "release_period": "2025 Q1",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR Supplemental Tables for 2025 Q2 (as of January 21, 2026) (XLSX)",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2025-q2.xlsx",
+      "format": "spreadsheet",
+      "category": "Supplemental Tables",
+      "release_period": "2025 Q2",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Supplemental Background on the Federal IDR PUF, January 1, 2025 - June 30, 2025 (as of January 21, 2026) (PDF)",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-background-2025-q1-2025-q2.pdf",
+      "format": "pdf",
+      "category": "PUF",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR PUF for 2024 Q1 (as of March 18, 2025) (XLSX)",
+      "url": "https://www.cms.gov/files/document/federal-idr-puf-2024-q1-march-18-2025.xlsx",
+      "format": "spreadsheet",
+      "category": "PUF",
+      "release_period": "2024 Q1",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR PUF for 2024 Q2 (as of March 18, 2025) (XLSX)",
+      "url": "https://www.cms.gov/files/document/federal-idr-puf-2024-q2.xlsx",
+      "format": "spreadsheet",
+      "category": "PUF",
+      "release_period": "2024 Q2",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR PUF for 2024 Q3 (as of May 28, 2025) (XLSX)",
+      "url": "https://www.cms.gov/files/document/federal-idr-puf-2024-q3.xlsx",
+      "format": "spreadsheet",
+      "category": "PUF",
+      "release_period": "2024 Q3",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR PUF for 2024 Q4 (as of May 28, 2025) (XLSX)",
+      "url": "https://www.cms.gov/files/document/federal-idr-puf-2024-q4.xlsx",
+      "format": "spreadsheet",
+      "category": "PUF",
+      "release_period": "2024 Q4",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR Supplemental Tables for 2024 Q1 (as of March 18, 2025) (XLSX)",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2024-q1.xlsx",
+      "format": "spreadsheet",
+      "category": "Supplemental Tables",
+      "release_period": "2024 Q1",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR Supplemental Tables for 2024 Q2 (as of March 18, 2025) (XLSX)",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2024-q2.xlsx",
+      "format": "spreadsheet",
+      "category": "Supplemental Tables",
+      "release_period": "2024 Q2",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR Supplemental Tables for 2024 Q3 (as of May 28, 2025) (XLSX)",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2024-q3.xlsx",
+      "format": "spreadsheet",
+      "category": "Supplemental Tables",
+      "release_period": "2024 Q3",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR Supplemental Tables for 2024 Q4 (as of May 28, 2025) (XLSX)",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2024-q4-may-28-2025.xlsx",
+      "format": "spreadsheet",
+      "category": "Supplemental Tables",
+      "release_period": "2024 Q4",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Supplemental Background on the Federal IDR PUF, January 1 - June 30, 2024 (as of March 18, 2025) (PDF)",
+      "url": "https://www.cms.gov/files/document/supplemental-background-federal-idr-puf-january-1-june-30-2024-march-18-2025.pdf",
+      "format": "pdf",
+      "category": "PUF",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Supplemental Background on the Federal IDR PUF, July 1 - December 31, 2024 (as of May 28, 2025) (PDF)",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-background-2024-q3-2024-q4.pdf",
+      "format": "pdf",
+      "category": "PUF",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR PUF for 2023 Q1 (as of February 15, 2024) (XLSX)",
+      "url": "https://www.cms.gov/files/document/federal-idr-puf-2023-q1-february-15-2024.xlsx",
+      "format": "spreadsheet",
+      "category": "PUF",
+      "release_period": "2023 Q1",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR PUF for 2023 Q2 (as of February 15, 2024) (XLSX)",
+      "url": "https://www.cms.gov/files/document/federal-idr-puf-2023-q2.xlsx",
+      "format": "spreadsheet",
+      "category": "PUF",
+      "release_period": "2023 Q2",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR PUF for 2023 Q3 (as of June 13, 2024) (XLSX)",
+      "url": "https://www.cms.gov/files/document/federal-idr-puf-2023-q3.xlsx",
+      "format": "spreadsheet",
+      "category": "PUF",
+      "release_period": "2023 Q3",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR PUF for 2023 Q4 (as of June 13, 2024) (XLSX)",
+      "url": "https://www.cms.gov/files/document/federal-idr-puf-2023-q4.xlsx",
+      "format": "spreadsheet",
+      "category": "PUF",
+      "release_period": "2023 Q4",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR Supplemental Tables for 2023 Q1 (as of February 15, 2024) (XLSX)",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2023-q1.xlsx",
+      "format": "spreadsheet",
+      "category": "Supplemental Tables",
+      "release_period": "2023 Q1",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR Supplemental Tables for 2023 Q2 (as of February 15, 2024) (XLSX)",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2023-q2.xlsx",
+      "format": "spreadsheet",
+      "category": "Supplemental Tables",
+      "release_period": "2023 Q2",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR Supplemental Tables for 2023 Q3 (as of June 13, 2024) (XLSX)",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2023-q3.xlsx",
+      "format": "spreadsheet",
+      "category": "Supplemental Tables",
+      "release_period": "2023 Q3",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal IDR Supplemental Tables for 2023 Q4 (as of June 13, 2024) (XLSX)",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-2023-q4.xlsx",
+      "format": "spreadsheet",
+      "category": "Supplemental Tables",
+      "release_period": "2023 Q4",
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Supplemental Background on the Federal IDR PUF, January 1 - June 30, 2023 (as of February 15, 2024) (PDF)",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-background-2023-q1-2023-q2.pdf",
+      "format": "pdf",
+      "category": "PUF",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Supplemental Background on the Federal IDR PUF, July 1 - December 31, 2023 (as of June 13, 2024) (PDF)",
+      "url": "https://www.cms.gov/files/document/federal-idr-supplemental-background-2023-q3-2023-q4.pdf",
+      "format": "pdf",
+      "category": "PUF",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal Independent Dispute Resolution Process\u2014Status Update (April 27, 2023) (PDF)",
+      "url": "https://www.cms.gov/files/document/federal-idr-processstatus-update-april-2023.pdf",
+      "format": "pdf",
+      "category": "Other",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Initial Report on the Independent Dispute Resolution (IDR) Process: April 15 - September 30, 2022 (PDF)",
+      "url": "https://www.cms.gov/files/document/initial-report-idr-april-15-september-30-2022.pdf",
+      "format": "pdf",
+      "category": "Report",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Partial Report on the Independent Dispute Resolution (IDR) Process: October 1 - December 31, 2022 (PDF)",
+      "url": "https://www.cms.gov/files/document/partial-report-idr-process-octoberdecember-2022.pdf",
+      "format": "pdf",
+      "category": "Report",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Federal Independent Dispute Resolution Process\u2014Status Update (August 19, 2022) (PDF)&nbsp;",
+      "url": "https://www.cms.gov/files/document/federal-idr-process-status-update-august-2022.pdf",
+      "format": "pdf",
+      "category": "Other",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Fact Sheet: Clearing the Independent Dispute Resolution Backlog (September 19, 2025) (PDF)",
+      "url": "https://www.cms.gov/files/document/fact-sheet-clearing-independent-dispute-resolution-backlog.pdf",
+      "format": "pdf",
+      "category": "Other",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Report to Congress: Interim Report on the Cooling Off Period in the Federal Independent Dispute Resolution Process (June 29, 2026) (PDF)",
+      "url": "https://www.cms.gov/files/document/interim-report-cooling-period-federal-idr-process-pdf.pdf",
+      "format": "pdf",
+      "category": "Report",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    },
+    {
+      "description": "Readout: CMS Convening of Certified Independent Dispute Resolution Entities, Oct. 1 2026",
+      "url": "https://www.cms.gov/files/document/readout-cms-convening-certified-independent-dispute-resolution-entities-oct-1-2026.pdf",
+      "format": "pdf",
+      "category": "Other",
+      "release_period": null,
+      "retrieved_utc": "2026-12-20T19:32:54.757731+00:00"
+    }
+  ]
+}

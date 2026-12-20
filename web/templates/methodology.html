@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Methodology{% endblock %}
+{% block content %}
+<section class="methodology">
+  <h1>Methodology</h1>
+  
+  <section class="data-sourcing">
+    <h2>Data Source</h2>
+    <p>The website queries data from the CMS Federal Independent Dispute Resolution (IDR) Public Use Files (PUFs), available at:</p>
+    <p><a href="https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/independent-dispute-resolution-reports">https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/independent-dispute-resolution-reports</a></p>
+    <p>The IDR PUFs contain line-item level data on outcomes of payment determinations for out-of-network (OON) emergency and non-emergency items and services, OON air ambulance services, and QPA and offer amounts.</p>
+  </section>
+
+  <section class="data-structure">
+    <h2>Data Structure</h2>
+    <p>The PUF data is organized into three main tab categories:</p>
+    <ul>
+      <li><strong>OON Emergency &amp; Non-Emergency:</strong> Line-item level data on payment determination outcomes for OON emergency and non-emergency items and services closed during the calendar quarter. Variables include dispute-level fields (provider/facility name, health plan/issuer name, type of dispute, service code, place of service) and line-item fields (service description, location of service, dispute line item type). Data available for 2023, 2024, and 2025.</li>
+      <li><strong>OON Air Ambulance:</strong> Line-item level data on payment determination outcomes for OON air ambulance services. Variables include air ambulance-specific fields (vehicle type, clinical capacity level) plus shared dispute-level and line-item fields. Data available for 2023, 2024, and 2025.</li>
+      <li><strong>QPA and Offers:</strong> Line-item level data on offer amounts and qualifying payment amounts (QPAs) for each payment determination. Includes Provider/Facility Offer, Health Plan/Issuer Offer, Prevailing Offer, QPA, Default Decision, and service code/geography data. Data available for 2023, 2024, and 2025.</li>
+    </ul>
+    <p><strong>Important note:</strong> Beginning with the Federal IDR PUF covering payment determination data through 2025 Q3 and Q4, each dispute line item in the PUF now includes the name of the certified IDR entity that conducted the payment determination. This represents a meaningful structural change in data availability.</p>
+  </section>
+
+  <section class="calculations">
+    <h2>Statistical Calculations</h2>
+    <p>All numerical results are produced by deterministic, reproducible calculations using DuckDB, not generative AI. Key calculation types:</p>
+    <ul>
+      <li><strong>Dispute volumes:</strong> Count of disputes or line items filtered by period, geography, service category, or party.</li>
+      <li><strong>Determination counts:</strong> Count of disputes by payment determination outcome (In Favor of Provider/Facility/AA Provider vs. In Favor of Plan/Issuer).</li>
+      <li><strong>Win rates:</strong> Ratio of disputes determined in favor of the provider/facility to total disputes, expressed as a percentage.</li>
+      <li><strong>Payment-offer statistics:</strong> Summary statistics (min, max, median) of Provider/Facility Offer, Health Plan/Issuer Offer, and Prevailing Offer amounts.</li>
+      <li><strong>QPA comparisons:</strong> QPA values and offer-to-QPA ratios (offer as percent of QPA).</li>
+    </ul>
+    <p><strong>Denominator specification:</strong> All volumes and rates use the total count of disputes or line items matching the applied filters as the denominator. No generative AI is used for any statistical calculation.</p>
+  </section>
+
+  <section class="distinctions">
+    <h2>Important Distinctions</h2>
+    <ul>
+      <li><strong>Median ratio vs. ratio of medians:</strong> The website distinguishes between these two calculations. Median ratio = median of individual ratios; ratio of medians = median ratio divided by median ratio of comparator. This distinction is critical for correct interpretation.</li>
+      <li><strong>Selected offers vs. verified actual payments:</strong> Offer amounts represent the payment offers made during the IDR process. The determined payment outcome may differ from the initial offer. The website clearly distinguishes between selected offers and final determined payments.</li>
+      <li><strong>IDR data is not representative:</strong> IDR data pertains to disputes that were formally initiated and resolved through the IDR process. It does not represent all out-of-network healthcare services, which include many services that never enter the dispute process.</li>
+      <li><strong>Zero QPA handling:</strong> Ratios using zero Qualifying Payment Amounts are never calculated. Cases with zero QPA are suppressed or flagged appropriately.</li>
+    </ul>
+  </section>
+
+  <section class="suppression">
+    <h2>Suppression and Missing Data</h2>
+    <p>The CMS PUF applies suppression rules to protect privacy. Small cell counts may be suppressed or marked with suppression flags (e.g., ^). The website displays suppressed values as "Suppressed" and does not attempt to reverse-engineer suppressed data. Missing values (NULL) are documented in the data dictionary and treated as unavailable.</p>
+  </section>
+
+  <section class="reproducibility">
+    <h2>Reproducibility</h2>
+    <p>All results on this website are produced by deterministic, reproducible calculations. The complete ingestion pipeline, including source manifest generation, checksum recording, transformation logging, and dataset version tracking, ensures that any calculation can be reproduced using the original CMS source data and the pipeline code available in the project repository.</p>
+  </section>
+</section>
+
+<footer class="footer">
+  <div class="footer-content">
+    <p>Federal Independent Dispute Resolution Data Query Tool — Methodology</p>
+  </div>
+</footer>
+</section>
+{% endblock %}

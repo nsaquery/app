@@ -1,0 +1,30 @@
+node_modules
+
+# Session exports and transcript files
+session.md
+session-*.md
+ses_*.json
+
+# Credential files
+.env
+.env.*
+*.env
+credentials.json
+credentials*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.pub
+id_rsa
+id_ed25519
+secrets/
+*.secret
+password*.json
+auth*.json
+
+# Package manager artifacts
+package.json
+package-lock.json
+bun.lock
+bun.lockb

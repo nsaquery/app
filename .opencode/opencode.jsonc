@@ -1,0 +1,103 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "username": "",
+  "model": "openrouter/openrouter/free",
+  "small_model": "openrouter/openrouter/free",
+  "default_agent": "project_coordinator",
+  "shell": "/bin/zsh",
+  "logLevel": "INFO",
+  "share": "disabled",
+  "autoupdate": false,
+  "snapshot": true,
+  "instructions": [
+    "AGENTS.md",
+    "PROJECT_SPEC.md",
+    "ROADMAP.md",
+    "PROGRESS.md",
+    "DECISIONS.md",
+    "VALIDATION.md",
+    "KNOWN_ISSUES.md"
+  ],
+  "skills": {
+    "paths": [".opencode/skills"],
+    "urls": []
+  },
+  "references": {
+    "docs": {
+      "path": "./docs",
+      "description": "Use for product behavior and documentation conventions"
+    },
+    "sdk": {
+      "repository": "nsaquery/app",
+      "branch": "main",
+      "description": "Use for SDK implementation details",
+      "hidden": true
+    }
+  },
+  "agent": {
+    "project_coordinator": {
+      "description": "Coordinates multi-agent development workflow, delegates tasks to appropriate subagents.",
+      "mode": "primary",
+      "model": "openrouter/openrouter/free",
+      "permission": { "edit": "allow", "bash": { "git *": "allow", "rm *": "deny", "*": "ask" } }
+    },
+    "data_engineer": {
+      "description": "Data engineer responsible for data modeling, transformation, and storage design.",
+      "mode": "subagent",
+      "model": "openrouter/openrouter/free",
+      "permission": { "edit": "allow", "bash": { "git *": "allow", "rm *": "deny", "*": "ask" } }
+    },
+    "application_developer": {
+      "description": "Application developer responsible for implementing features, services, and integration.",
+      "mode": "subagent",
+      "model": "openrouter/openrouter/free",
+      "permission": { "edit": "allow", "bash": { "git *": "allow", "rm *": "deny", "*": "ask" } }
+    },
+    "independent_statistical_auditor": {
+      "description": "Independent statistical auditor responsible for verifying data analysis and statistical claims.",
+      "mode": "subagent",
+      "model": "openrouter/openrouter/free",
+      "permission": { "edit": "allow", "bash": { "git *": "allow", "rm *": "deny", "*": "ask" } }
+    },
+    "independent_quality_assurance_tester": {
+      "description": "Independent quality assurance tester responsible for testing, QA, and validation.",
+      "mode": "subagent",
+      "model": "openrouter/openrouter/free",
+      "permission": { "edit": "allow", "bash": { "git *": "allow", "rm *": "deny", "*": "ask" } }
+    },
+    "healthcare_researcher": {
+      "description": "Healthcare researcher responsible for domain expertise and medical data context.",
+      "mode": "subagent",
+      "model": "openrouter/openrouter/free",
+      "permission": { "edit": "allow", "bash": { "git *": "allow", "rm *": "deny", "*": "ask" } }
+    },
+    "security_infrastructure_specialist": {
+      "description": "Security and infrastructure specialist responsible for security, deployment, and infrastructure review.",
+      "mode": "subagent",
+      "model": "openrouter/openrouter/free",
+      "permission": { "edit": "allow", "bash": { "git *": "allow", "rm *": "deny", "*": "ask" } }
+    },
+    "research_integrity_disclosure_specialist": {
+      "description": "Research integrity and disclosure specialist responsible for ethics, transparency, and disclosures.",
+      "mode": "subagent",
+      "model": "openrouter/openrouter/free",
+      "permission": { "edit": "allow", "bash": { "git *": "allow", "rm *": "deny", "*": "ask" } }
+    }
+  },
+  "command": {},
+  "provider": { "openrouter": { "options": {} } },
+  "disabled_providers": [],
+  "enabled_providers": ["openrouter"],
+  "mcp": {},
+  "plugin": [],
+  "permission": {
+    "edit": "allow",
+    "bash": { "git *": "allow", "rm *": "deny", "*": "ask" },
+    "external_directory": { "~/*": "deny", "*": "allow" }
+  },
+  "formatter": false,
+  "lsp": false,
+  "experimental": { "primary_tools": ["edit"], "mcp_timeout": 30000 },
+  "tool_output": { "max_lines": 200, "max_bytes": 8192 },
+  "compaction": { "auto": true, "tail_turns": 15 }
+}

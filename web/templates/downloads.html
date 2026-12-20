@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Downloads{% endblock %}
+{% block content %}
+<section class="downloads">
+  <h1>Downloads</h1>
+  <p>Export data from the CMS IDR Public Use Files as CSV or Excel with reproducibility metadata.</p>
+
+  <div class="form-group">
+    <label for="format">Format</label>
+    <select name="format" id="format" onchange="this.form.submit()">
+      <option value="csv" {% if output_type == 'emergency' or output_type == 'qpa' %}selected{% endif %}>CSV</option>
+      <option value="excel" {% if output_type == 'qpa' %}selected{% endif %}>Excel (.xlsx)</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="period">Reporting period</label>
+    <select name="period" id="period" onchange="this.form.submit()">
+      {% for p in available_periods %}
+        <option value="{{ p }}" {% if p == period.replace(" ", "_").replace("Q", "q") %}selected{% endif %}>{{ p }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <button type="submit" class="btn-primary">Download</button>
+</form>
+
+<footer class="footer">
+  <div class="footer-content">
+    <p>Federal Independent Dispute Resolution Data Query Tool — Downloads</p>
+  </div>
+</footer>
+{% endblock %}

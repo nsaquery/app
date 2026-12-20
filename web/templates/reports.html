@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<section class="reports">
+  <h1>Preconfigured Reports</h1>
+  <p>Research-grade reports built from deterministic calculations on CMS IDR Public Use Files.</p>
+  <ul class="report-list">
+    <li><strong>National and state-level trends</strong> — dispute volumes and win rates by reporting period and geography.</li>
+    <li><strong>Provider and insurer activity</strong> — entity-level dispute counts, determination outcomes, and offer statistics.</li>
+    <li><strong>Procedure-specific outcomes</strong> — outcomes by CPT/HCPCS service code.</li>
+    <li><strong>Concentration of arbitration activity</strong> — volume and distribution across entities.</li>
+    <li><strong>Certified IDR entity outcomes</strong> — (data available from 2025 Q3 onward) — outcomes by certified IDR entity.</li>
+    <li><strong>Payment-offer distributions and QPA comparisons</strong> — median offers, QPA ratios, and cost-sharing context.</li>
+  </ul>
+  <p class="note">All figures are deterministic DuckDB calculations. Reports are precomputed and versioned for reproducibility.</p>
+</section>
+
+<footer class="footer">
+  <div class="footer-content">
+    <p>Federal Independent Dispute Resolution Data Query Tool — Reports</p>
+  </div>
+</footer>
+{% endblock %}

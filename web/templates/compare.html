@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Compare{% endblock %}
+{% block content %}
+<section class="compare">
+  <h1>Compare Entities</h1>
+  <p>Compare providers, insurers, or IDR entities across periods and service categories.</p>
+  <div class="placeholder-card">
+    <strong>Compare tool — coming soon.</strong> The compare view will allow side-by-side comparison of entities using deterministic DuckDB SQL against the Parquet-backed dataset.
+  </div>
+  <ul>
+    <li>Provider vs provider comparison</li>
+    <li>Insurer vs insurer comparison</li>
+    <li>Cross-period comparisons</li>
+    <li>Service category comparisons</li>
+  </ul>
+</section>
+
+<footer class="footer">
+  <div class="footer-content">
+    <p>Federal Independent Dispute Resolution Data Query Tool — Compare</p>
+  </div>
+</footer>
+{% endblock %}

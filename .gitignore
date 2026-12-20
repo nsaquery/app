@@ -1,0 +1,38 @@
+# Persistent safeguards against reading, printing, or exposing credentials.
+
+# --- Session exports (do not track session transcripts/exports) ---
+session.md
+session-*.md
+ses_*.json
+
+# --- Credential files ---
+.env
+.env.*
+*.env
+credentials.json
+credentials*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.pub
+id_rsa
+id_ed25519
+secrets/
+*.secret
+password*.json
+auth*.json
+
+# --- Dependency directories ---
+node_modules/
+
+# --- Project data staging (large CMS datasets, Parquet, derived data) ---
+data/
+downloads/
+
+# --- Package manager artifacts ---
+package-lock.json
+npm-debug.log*
+.pnp*
+.yarn/
+yarn-error.log

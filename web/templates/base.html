@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Federal IDR Data Query{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="/" class="nav-logo">IDR Query</a>
+      <ul class="nav-links">
+        {% for label, url in nav %}
+          <li{% if request.path == url %} class="active"{% endif %}>
+            <a href="{{ url }}">{{ label }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </nav>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">
+    <div class="footer-content">
+      <p>Federal Independent Dispute Resolution Data Query Tool</p>
+      <p><small>Independent research website — not affiliated with government</small></p>
+    </div>
+  </footer>
+</body>
+</html>

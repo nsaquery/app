@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<section class="about">
+  <h1>About</h1>
+  
+  <section class="purpose">
+    <h2>Purpose</h2>
+    <p>This website provides a free, publicly accessible interface for querying federal Independent Dispute Resolution (IDR) data under the No Surprises Act. It is intended for researchers, policymakers, attorneys, journalists, and other users to explore provider and insurer activity, dispute volumes, determination counts, win rates, payment-offer statistics, and QPA comparisons.</p>
+  </section>
+
+  <section class="independence">
+    <h2>Independence Statement</h2>
+    <p>This website is independent of government (CMS, HHS, Department of Labor, Department of the Treasury). It is provided for informational and research purposes only, not legal, medical, financial, or reimbursement advice. Nothing on this site constitutes professional advice.</p>
+  </section>
+
+  <section class="ai-disclosure">
+    <h2>Artificial Intelligence Assistance</h2>
+    <p>This website was developed with AI assistance. All deterministic statistical results are computed by the DuckDB-backed ingestion pipeline, not by generative AI. AI-assisted components (entity matching, research summaries, or interpretive text) are clearly distinguished from deterministic results. No generative AI is used for ordinary website queries.</p>
+  </section>
+
+  <section class="limitations">
+    <h2>Known Limitations</h2>
+    <ul>
+      <li>IDR data pertains only to disputes resolved through the Federal IDR portal; it does not represent all out-of-network healthcare services.</li>
+      <li>Entity-name normalization is transparent; raw source values are preserved alongside normalized values.</li>
+      <li>Small cell counts and suppressed values are documented; suppressed data is not reverse-engineered.</li>
+      <li>Corrected CMS releases are tracked via dataset versioning; prior versions remain accessible.</li>
+    </ul>
+  </section>
+
+  <section class="contact">
+    <h2>Contact</h2>
+    <p>Anonymous public contact: submit feedback via the website's public contact form (anonymous, no account required).</p>
+    <p>For corrections, see the Corrections Log: <em>Corrections log maintained at the repository.</em></p>
+  </section>
+</section>
+
+<footer class="footer">
+  <div class="footer-content">
+    <p>Federal Independent Dispute Resolution Data Query Tool — About</p>
+  </div>
+</footer>
+{% endblock %}

@@ -14,7 +14,7 @@ Build a free, publicly accessible website enabling researchers, policymakers, at
 
 ## 2. Persistent Organizational Structure
 
-Eight specialized agents coordinate the development workflow:
+Nine specialized agents coordinate the development workflow:
 
 | Agent | Role |
 |-------|------|
@@ -26,6 +26,7 @@ Eight specialized agents coordinate the development workflow:
 | `healthcare_researcher` | Healthcare domain expertise and medical data context |
 | `security_infrastructure_specialist` | Security, deployment, and infrastructure review |
 | `research_integrity_disclosure_specialist` | Research ethics, transparency, and disclosures |
+| `research_policy_innovation_agent` | Research and policy innovation: literature review, research questions, feature proposals, gap analysis, dataset/crosswalk assessment, and feasibility evaluation |
 
 ### Agent Model Configuration (OpenRouter Free Models Router)
 
@@ -40,12 +41,20 @@ All agents default to `openrouter/openrouter/free`. Individual agent model overr
 - **DECISIONS.md** — Material decisions and their rationale
 - **VALIDATION.md** — Statistical integrity, QA test scenarios, validation framework
 - **KNOWN_ISSUES.md** — Known limitations, data quality issues, open questions
+- **RESEARCH_LITERATURE.md** — Catalogued review of published research, government reports, working papers, investigative journalism, and competing analytical platforms (maintained by `research_policy_innovation_agent`)
+- **RESEARCH_QUESTIONS.md** — Curated, prioritized research questions with rationale and suggested methods (maintained by `research_policy_innovation_agent`)
+- **FEATURE_PROPOSALS.md** — Feature proposals with status, rationale, feasibility, cost, and human approval record (maintained by `research_policy_innovation_agent`)
+- **RESEARCH_GAPS.md** — Identified analytical gaps, missing datasets/crosswalks, and replication/extension opportunities (maintained by `research_policy_innovation_agent`)
+
+### Feature Approval Workflow (Human Approval Required)
+
+Substantive website features (new reports, filters, statistics, visualizations, dataset integrations, or grouping capabilities) require recorded human approval before implementation: `research_policy_innovation_agent` drafts proposals in FEATURE_PROPOSALS.md (`AWAITING APPROVAL`); after explicit human approval (`APPROVED`) is recorded, the coordinator may delegate implementation to development agents. Flexible, user-configurable analytical capabilities are prioritized over narrowly predefined reports. Statistical anomalies are never presented as evidence of misconduct; suspected reporting errors are labeled as suspected errors only.
 
 ---
 
 ## 3. AGENTS.md — Agent Definitions (Existing)
 
-Contains the eight-agent table from the workflow specification. Each agent has a corresponding `.md` file in `.opencode/agents/` with frontmatter specifying `description`, `mode`, and `model`. Agent bodies contain the role-specific instructions.
+Contains the nine-agent table from the workflow specification. Each agent has a corresponding `.md` file in `.opencode/agents/` with frontmatter specifying `description`, `mode`, and `model`. Agent bodies contain the role-specific instructions.
 
 ---
 

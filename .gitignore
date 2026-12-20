@@ -30,6 +30,10 @@ node_modules/
 data/
 downloads/
 
+# --- Python bytecode and caches ---
+__pycache__/
+*.pyc
+
 # --- Package manager artifacts ---
 package-lock.json
 npm-debug.log*

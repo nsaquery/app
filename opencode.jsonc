@@ -2,5 +2,10 @@
   "$schema": "https://opencode.ai/config.json",
   "model": "openrouter/openrouter/free",
   "default_agent": "project_coordinator",
-  "share": "disabled"
+  "share": "disabled",
+  "permission": {
+    "edit": "allow",
+    "bash": { "git *": "allow", "python *": "allow", "rm *": "deny" },
+    "external_directory": { "~/*": "deny" }
+  }
 }

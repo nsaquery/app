@@ -16,10 +16,16 @@
     "PROGRESS.md",
     "DECISIONS.md",
     "VALIDATION.md",
-    "KNOWN_ISSUES.md"
+    "KNOWN_ISSUES.md",
+    "RESEARCH_LITERATURE.md",
+    "RESEARCH_QUESTIONS.md",
+    "FEATURE_PROPOSALS.md",
+    "RESEARCH_GAPS.md"
   ],
   "skills": {
-    "paths": [".opencode/skills"],
+    "paths": [
+      ".opencode/skills"
+    ],
     "urls": []
   },
   "references": {
@@ -39,65 +45,184 @@
       "description": "Coordinates multi-agent development workflow, delegates tasks to appropriate subagents.",
       "mode": "primary",
       "model": "openrouter/openrouter/free",
-      "permission": { "edit": "allow", "bash": { "git *": "allow", "rm *": "deny", "*": "ask" } }
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "git *": "allow",
+          "python *": "allow",
+          "rm *": "deny"
+        },
+        "external_directory": {
+          "~/*": "deny"
+        }
+      }
     },
     "data_engineer": {
       "description": "Data engineer responsible for data modeling, transformation, and storage design.",
       "mode": "subagent",
       "model": "openrouter/openrouter/free",
-      "permission": { "edit": "allow", "bash": { "git *": "allow", "rm *": "deny", "*": "ask" } }
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "git *": "allow",
+          "python *": "allow",
+          "rm *": "deny"
+        },
+        "external_directory": {
+          "~/*": "deny"
+        }
+      }
     },
     "application_developer": {
       "description": "Application developer responsible for implementing features, services, and integration.",
       "mode": "subagent",
       "model": "openrouter/openrouter/free",
-      "permission": { "edit": "allow", "bash": { "git *": "allow", "rm *": "deny", "*": "ask" } }
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "git *": "allow",
+          "python *": "allow",
+          "rm *": "deny"
+        },
+        "external_directory": {
+          "~/*": "deny"
+        }
+      }
     },
     "independent_statistical_auditor": {
       "description": "Independent statistical auditor responsible for verifying data analysis and statistical claims.",
       "mode": "subagent",
       "model": "openrouter/openrouter/free",
-      "permission": { "edit": "allow", "bash": { "git *": "allow", "rm *": "deny", "*": "ask" } }
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "git *": "allow",
+          "python *": "allow",
+          "rm *": "deny"
+        },
+        "external_directory": {
+          "~/*": "deny"
+        }
+      }
     },
     "independent_quality_assurance_tester": {
       "description": "Independent quality assurance tester responsible for testing, QA, and validation.",
       "mode": "subagent",
       "model": "openrouter/openrouter/free",
-      "permission": { "edit": "allow", "bash": { "git *": "allow", "rm *": "deny", "*": "ask" } }
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "git *": "allow",
+          "python *": "allow",
+          "rm *": "deny"
+        },
+        "external_directory": {
+          "~/*": "deny"
+        }
+      }
     },
     "healthcare_researcher": {
       "description": "Healthcare researcher responsible for domain expertise and medical data context.",
       "mode": "subagent",
       "model": "openrouter/openrouter/free",
-      "permission": { "edit": "allow", "bash": { "git *": "allow", "rm *": "deny", "*": "ask" } }
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "git *": "allow",
+          "python *": "allow",
+          "rm *": "deny"
+        },
+        "external_directory": {
+          "~/*": "deny"
+        }
+      }
     },
     "security_infrastructure_specialist": {
       "description": "Security and infrastructure specialist responsible for security, deployment, and infrastructure review.",
       "mode": "subagent",
       "model": "openrouter/openrouter/free",
-      "permission": { "edit": "allow", "bash": { "git *": "allow", "rm *": "deny", "*": "ask" } }
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "git *": "allow",
+          "python *": "allow",
+          "rm *": "deny"
+        },
+        "external_directory": {
+          "~/*": "deny"
+        }
+      }
     },
     "research_integrity_disclosure_specialist": {
       "description": "Research integrity and disclosure specialist responsible for ethics, transparency, and disclosures.",
       "mode": "subagent",
       "model": "openrouter/openrouter/free",
-      "permission": { "edit": "allow", "bash": { "git *": "allow", "rm *": "deny", "*": "ask" } }
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "git *": "allow",
+          "python *": "allow",
+          "rm *": "deny"
+        },
+        "external_directory": {
+          "~/*": "deny"
+        }
+      }
+    },
+    "research_policy_innovation_agent": {
+      "description": "Research and Policy Innovation Agent responsible for reviewing published research and policy reports, identifying research questions and analytical gaps, recommending website features and datasets, and assessing feasibility.",
+      "mode": "subagent",
+      "model": "openrouter/openrouter/free",
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "git *": "allow",
+          "python *": "allow",
+          "rm *": "deny"
+        },
+        "external_directory": {
+          "~/*": "deny"
+        }
+      }
     }
   },
   "command": {},
-  "provider": { "openrouter": { "options": {} } },
+  "provider": {
+    "openrouter": {
+      "options": {}
+    }
+  },
   "disabled_providers": [],
-  "enabled_providers": ["openrouter"],
+  "enabled_providers": [
+    "openrouter"
+  ],
   "mcp": {},
   "plugin": [],
   "permission": {
     "edit": "allow",
-    "bash": { "git *": "allow", "rm *": "deny", "*": "ask" },
-    "external_directory": { "~/*": "deny", "*": "allow" }
+    "bash": {
+      "git *": "allow",
+      "python *": "allow",
+      "rm *": "deny"
+    },
+    "external_directory": {
+      "~/*": "deny"
+    }
   },
   "formatter": false,
   "lsp": false,
-  "experimental": { "primary_tools": ["edit"], "mcp_timeout": 30000 },
-  "tool_output": { "max_lines": 200, "max_bytes": 8192 },
-  "compaction": { "auto": true, "tail_turns": 15 }
+  "experimental": {
+    "primary_tools": [
+      "edit"
+    ],
+    "mcp_timeout": 30000
+  },
+  "tool_output": {
+    "max_lines": 200,
+    "max_bytes": 8192
+  },
+  "compaction": {
+    "auto": true,
+    "tail_turns": 15
+  }
 }

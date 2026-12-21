@@ -21,6 +21,7 @@ Data source: DuckDB-backed Parquet files in /workspaces/app/data/parquet/
 import difflib
 import json
 import re
+import sys
 import uuid
 from datetime import datetime
 from pathlib import Path
@@ -44,6 +45,16 @@ NAV_LINKS = [
     ("Data Status", "/data_status"),
     ("About", "/about"),
 ]
+
+# Import analytics engine (query engine with period resolution, filter
+# building, aggregations, offer/QPA ratio computation)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from analytics import (
+    resolve_period,
+    resolve_views,
+    build_filters_from_request,
+    get_db as _analytics_get_db,
+)
 
 
 def discover_available_periods():
@@ -389,23 +400,32 @@ def search_entities_filtered(query, search_type="provider", match="exact",
     return results, total
 
 
-def compute_stats(period="2023 Q1"):
+def compute_stats(period=None):
     """Compute summary statistics from the data for a given reporting period."""
     con = get_db()
     stats = {}
     disclaimer = "IDR data is not representative of all out-of-network healthcare services."
 
     # Resolve the emergency-view name for the requested period (e.g. "2023 Q1"
-    # -> v_emergency_2023_q1). Fall back to first available period view.
-    m = re.match(r"(\d{4})\s+Q([1-4])", period)
-    if m:
-        view = f"v_emergency_{m.group(1)}_q{m.group(2)}"
+    # -> v_emergency_2023_q1). Use the analytics engine's resolve_views first;
+    # fall back to DuckDB introspection if the period cannot be resolved.
+    views = resolve_views(period, "emergency")
+    if not views:
+        m = re.match(r"(\d{4})\s+Q([1-4])", str(period))
+        if m:
+            views = [f"v_emergency_{m.group(1)}_q{m.group(2)}"]
+        else:
+            vrows = con.execute(
+                "SELECT table_name FROM information_schema.tables "
+                "WHERE table_name LIKE 'v_emergency_%' ORDER BY table_name"
+            ).fetchall()
+            views = [r[0] for r in vrows] if vrows else ["v_emergency_2023_q1"]
+    if len(views) == 1:
+        view = views[0]
     else:
-        views = con.execute(
-            "SELECT table_name FROM information_schema.tables "
-            "WHERE table_name LIKE 'v_emergency_%' ORDER BY table_name"
-        ).fetchall()
-        view = views[0][0] if views else "v_emergency_2023_q1"
+        # Fall back to first available emergency view when multiple exist;
+        # this keeps behavior simple and avoids schema-drift UNION issues.
+        view = views[0]
 
     # Total disputes
     total = con.execute("SELECT COUNT(*) FROM " + view).fetchone()[0]
@@ -457,25 +477,17 @@ def compute_stats(period="2023 Q1"):
 def export_csv():
     """Export data as CSV with reproducibility metadata."""
     con = get_db()
-    period = flask.request.args.get("period", "2023 Q1")
+    period = flask.request.args.get("period", None)
     output_type = flask.request.args.get("type", "emergency")
 
-    def view_for(kind):
-        y, q = period.split()
-        q = "q" + q[1:].lower()
-        return f"v_{kind}_{y}_{q}"
-
-    if output_type == "emergency":
-        view = view_for("emergency")
-        rows = con.execute(f'SELECT * FROM "{view}" LIMIT 10000').fetchall()
-        cols = [desc[0] for desc in con.execute(f'DESCRIBE "{view}"').fetchall()]
-    elif output_type == "qpa":
-        view = view_for("qpa")
-        rows = con.execute(f'SELECT * FROM "{view}" LIMIT 10000').fetchall()
-        cols = [desc[0] for desc in con.execute(f'DESCRIBE "{view}"').fetchall()]
-    else:
-        rows = []
-        cols = []
+    # Resolve the requested period to a view using the analytics engine
+    views = resolve_views(period, output_type)
+    if not views:
+        con.close()
+        return "Period not found", 404
+    view = views[0]
+    rows = con.execute(f'SELECT * FROM "{view}" LIMIT 10000').fetchall()
+    cols = [desc[0] for desc in con.execute(f'DESCRIBE "{view}"').fetchall()]
 
     import csv
     import io
@@ -491,7 +503,7 @@ def export_csv():
         "schema_version": SCHEMA_VERSION,
         "generated_utc": datetime.utcnow().isoformat() + "Z",
         "data_period": period,
-        "source_tables": [view_for("emergency"), view_for("qpa")],
+        "source_tables": [view],
         "filter_period": period,
         "row_count_limit": 10000,
         "export_id": str(uuid.uuid4()),
@@ -512,7 +524,7 @@ def export_excel():
     import io
 
     con = get_db()
-    period = flask.request.args.get("period", "2023 Q1")
+    period = flask.request.args.get("period", None)
     output_type = flask.request.args.get("type", "emergency")
 
     def view_for(kind):
@@ -560,7 +572,7 @@ def export_excel():
 @app.route("/")
 def index():
     """Home page."""
-    period = flask.request.args.get("period", "2023 Q1")
+    period = flask.request.args.get("period", None)
     stats = compute_stats(period=period)
 
     return flask.render_template(
@@ -578,7 +590,7 @@ def explore():
     query = flask.request.args.get("q", "")
     search_type = flask.request.args.get("type", "provider")
     match = flask.request.args.get("match", "exact")
-    period = flask.request.args.get("period", "2023 Q1")
+    period = flask.request.args.get("period", None)
     page = int(flask.request.args.get("page", 1))
     per_page = int(flask.request.args.get("per_page", 50))
 
@@ -612,13 +624,10 @@ def entity_dashboard(entity_type, entity_name):
     """Entity-specific dashboard page."""
     con = get_db()
 
-    # Resolve an emergency view: prefer one containing Certified IDR Entity
-    # data when entity_type == idr_entity; otherwise first available period.
-    emergency_views = con.execute(
-        "SELECT table_name FROM information_schema.tables "
-        "WHERE table_name LIKE 'v_emergency_%' ORDER BY table_name"
-    ).fetchall()
-    view = emergency_views[0][0] if emergency_views else "v_emergency_2023_q1"
+    # Resolve an emergency view: use the analytics engine to pick the latest
+    # available period (deterministic instead of relying on alphabetical order).
+    views = resolve_views(None, "emergency")
+    view = views[-1] if views else "v_emergency_2023_q1"
     period = view.split("_q")[0].replace("v_emergency_", "").replace("_", " ")
     # period now like "2023 Q1"
 
@@ -741,7 +750,7 @@ def api_search():
 @app.route("/api/statistics")
 def api_statistics():
     """API endpoint for summary statistics."""
-    period = flask.request.args.get("period", "2023 Q1")
+    period = flask.request.args.get("period", None)
     stats = compute_stats(period=period)
     return flask.jsonify(stats)
 
@@ -868,8 +877,8 @@ def compare():
     """Compare page."""
     entity1_name = flask.request.args.get("e1", "")
     entity2_name = flask.request.args.get("e2", "")
-    period1 = flask.request.args.get("p1", "2023 Q1")
-    period2 = flask.request.args.get("p2", "2025 Q1")
+    period1 = flask.request.args.get("p1", None)
+    period2 = flask.request.args.get("p2", None)
 
     stats = compute_stats(period=period1)
 
@@ -889,7 +898,7 @@ def compare():
 def reports():
     """Reports page."""
     report_type = flask.request.args.get("type", "trends")
-    period = flask.request.args.get("period", "2023 Q1")
+    period = flask.request.args.get("period", None)
     entity = flask.request.args.get("entity", "")
 
     stats = compute_stats(period=period)
@@ -909,7 +918,7 @@ def reports():
 def downloads():
     """Downloads page."""
     export_type = flask.request.args.get("type", "csv")
-    period = flask.request.args.get("period", "2023 Q1")
+    period = flask.request.args.get("period", None)
     stats = compute_stats(period=period)
 
     return flask.render_template(
@@ -927,8 +936,8 @@ def api_compare():
     """API endpoint for side-by-side entity/period comparison."""
     entity1_name = flask.request.args.get("e1", "")
     entity2_name = flask.request.args.get("e2", "")
-    period1 = flask.request.args.get("p1", "2023 Q1")
-    period2 = flask.request.args.get("p2", "2025 Q1")
+    period1 = flask.request.args.get("p1", None)
+    period2 = flask.request.args.get("p2", None)
 
     con = get_db()
     # Resolve view name per period (v_emergency_YYYY_q#); fall back to

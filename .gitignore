@@ -29,6 +29,7 @@ node_modules/
 # --- Project data staging (large CMS datasets, Parquet, derived data) ---
 data/
 downloads/
+tmp_phase3a_downloads/
 
 # --- Python bytecode and caches ---
 __pycache__/

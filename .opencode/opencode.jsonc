@@ -50,6 +50,9 @@
         "bash": {
           "git *": "allow",
           "python *": "allow",
+          "curl *": "allow",
+          "wget *": "allow",
+          "pip *": "allow",
           "rm *": "deny"
         },
         "external_directory": {
@@ -66,6 +69,9 @@
         "bash": {
           "git *": "allow",
           "python *": "allow",
+          "curl *": "allow",
+          "wget *": "allow",
+          "pip *": "allow",
           "rm *": "deny"
         },
         "external_directory": {
@@ -82,6 +88,9 @@
         "bash": {
           "git *": "allow",
           "python *": "allow",
+          "curl *": "allow",
+          "wget *": "allow",
+          "pip *": "allow",
           "rm *": "deny"
         },
         "external_directory": {
@@ -98,6 +107,9 @@
         "bash": {
           "git *": "allow",
           "python *": "allow",
+          "curl *": "allow",
+          "wget *": "allow",
+          "pip *": "allow",
           "rm *": "deny"
         },
         "external_directory": {
@@ -114,6 +126,9 @@
         "bash": {
           "git *": "allow",
           "python *": "allow",
+          "curl *": "allow",
+          "wget *": "allow",
+          "pip *": "allow",
           "rm *": "deny"
         },
         "external_directory": {
@@ -130,6 +145,9 @@
         "bash": {
           "git *": "allow",
           "python *": "allow",
+          "curl *": "allow",
+          "wget *": "allow",
+          "pip *": "allow",
           "rm *": "deny"
         },
         "external_directory": {
@@ -146,6 +164,9 @@
         "bash": {
           "git *": "allow",
           "python *": "allow",
+          "curl *": "allow",
+          "wget *": "allow",
+          "pip *": "allow",
           "rm *": "deny"
         },
         "external_directory": {
@@ -162,6 +183,9 @@
         "bash": {
           "git *": "allow",
           "python *": "allow",
+          "curl *": "allow",
+          "wget *": "allow",
+          "pip *": "allow",
           "rm *": "deny"
         },
         "external_directory": {
@@ -178,6 +202,9 @@
         "bash": {
           "git *": "allow",
           "python *": "allow",
+          "curl *": "allow",
+          "wget *": "allow",
+          "pip *": "allow",
           "rm *": "deny"
         },
         "external_directory": {
@@ -203,6 +230,9 @@
     "bash": {
       "git *": "allow",
       "python *": "allow",
+      "curl *": "allow",
+      "wget *": "allow",
+      "pip *": "allow",
       "rm *": "deny"
     },
     "external_directory": {

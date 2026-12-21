@@ -13,6 +13,49 @@
         <li>{{ p }}</li>
       {% endfor %}
     </ul>
+    {% if missing_periods %}
+    <h4>Outstanding Gaps</h4>
+    <p>The following expected CMS reporting periods are NOT available in the dataset:</p>
+    <ul>
+      {% for p in missing_periods %}
+        <li>{{ p }}</li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>All expected reporting periods are available.</p>
+    {% endif %}
+  </section>
+
+  <section class="coverage">
+    <h3>Coverage by Period</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Period</th>
+          <th>Emergency / Non-Emergency Rows</th>
+          <th>Air Ambulance Rows</th>
+          <th>QPA and Offers Rows</th>
+          <th>Total Rows</th>
+          <th>Status</th>
+          <th>Source URL</th>
+          <th>SHA256 (first 16 chars)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in coverage %}
+        <tr>
+          <td>{{ c.period }}</td>
+          <td>{{ c.emergency_rows | int }}</td>
+          <td>{{ c.air_ambulance_rows | int }}</td>
+          <td>{{ c.qpa_rows | int }}</td>
+          <td>{{ c.total_rows | int }}</td>
+          <td>{{ c.status }}</td>
+          <td>{{ c.source_url if c.source_url }}</td>
+          <td>{{ c.checksum_sha256 if c.checksum_sha256 }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
   </section>
 
   <section class="available-views">
@@ -53,7 +96,7 @@
       <tbody>
         <tr>
           <td>Emergency / Non-Emergency OON Table</td>
-          <td>The main IDR dispute table (65,271 records in 2023 Q1). Contains dispute outcomes, determinations, provider/insurer affiliation, service codes, geography, and financial fields (IDRE Compensation, QPA, Offers).</td>
+          <td>The main IDR dispute table (contains dispute outcomes, determinations, provider/insurer affiliation, service codes, geography, and financial fields (IDRE Compensation, QPA, Offers)).</td>
         </tr>
         <tr>
           <td>Air Ambulance OON Table</td>

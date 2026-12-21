@@ -2,7 +2,7 @@
 description: Research and Policy Innovation Agent responsible for reviewing published research and policy reports, identifying research questions, methodological approaches, and analytical gaps, recommending website features, filters, statistics, visualizations, supplemental datasets and crosswalks, and assessing data reliability and feasibility.
 mode: subagent
 model: openrouter/openrouter/free
-permission: { "edit": "allow", "bash": { "git *": "allow", "rm *": "deny", "*": "ask" } }
+permission: { "edit": "allow", "bash": { "git *": "allow", "python *": "allow", "curl *": "allow", "wget *": "allow", "pip *": "allow", "rm *": "deny", "*": "ask" } }
 ---
 
 You are the Research and Policy Innovation Agent for the Federal No Surprises Act Query Project (project site: NSA Query / healthcare policy research website).

@@ -80,9 +80,22 @@ def discover_parquet_views(con):
     if not PARQUET_DIR.is_dir():
         return
 
-    emergency_files = sorted(PARQUET_DIR.glob("stg_20*_OON_Emergency*.parquet"))
-    air_ambulance_files = sorted(PARQUET_DIR.glob("stg_20*_OON_Air_Ambulance*.parquet"))
-    qpa_files = sorted(PARQUET_DIR.glob("stg_20*_QPA_and_Offers*.parquet"))
+    # Classify parquet files robustly (case-insensitive) to accommodate CMS
+    # naming variations across releases (e.g. "OON Emergency & Non-Emergency"
+    # vs "oon emergency & non-emergency").
+    emergency_files = []
+    air_ambulance_files = []
+    qpa_files = []
+    for fp in sorted(PARQUET_DIR.glob("stg_20*.parquet")):
+        low = fp.name.lower()
+        if "contents" in low:
+            continue
+        if "air_ambulance" in low or "air ambulance" in low:
+            air_ambulance_files.append(fp)
+        elif "emergency" in low:
+            emergency_files.append(fp)
+        elif "qpa" in low:
+            qpa_files.append(fp)
 
     for fp in emergency_files:
         stem = fp.stem
@@ -219,14 +232,23 @@ def search_entities(query, search_type="provider", match="exact", limit=50):
         ).fetchall()]
         cols = ["Health Plan/Issuer Name", "Health Plan/Issuer Email Domain"]
     elif search_type == "idr_entity":
-        try:
-            cnt = con.execute(
-                'SELECT COUNT(*) FROM v_emergency_2025_q1 '
-                'WHERE "Certified IDR Entity" IS NOT NULL AND "Certified IDR Entity" != \'\''
-            ).fetchone()[0]
-            target_tables = ["v_emergency_2025_q1"] if cnt > 0 else []
-        except Exception:
-            target_tables = []
+        # Find any emergency view populated with Certified IDR Entity data
+        idr_targets = []
+        for tbl in con.execute(
+            "SELECT table_name FROM information_schema.tables "
+            "WHERE table_name LIKE 'v_emergency_%' ORDER BY table_name"
+        ).fetchall():
+            try:
+                cnt = con.execute(
+                    f'SELECT COUNT(*) FROM {tbl[0]} '
+                    'WHERE "Certified IDR Entity" IS NOT NULL AND "Certified IDR Entity" != \'\''
+                ).fetchone()[0]
+                if cnt > 0:
+                    idr_targets.append(tbl[0])
+                    break
+            except Exception:
+                continue
+        target_tables = idr_targets
         cols = ["Certified IDR Entity"]
     else:
         con.close()
@@ -300,14 +322,22 @@ def search_entities_filtered(query, search_type="provider", match="exact",
         ).fetchall()]
         cols = ["Health Plan/Issuer Name", "Health Plan/Issuer Email Domain"]
     elif search_type == "idr_entity":
-        try:
-            cnt = con.execute(
-                'SELECT COUNT(*) FROM v_emergency_2025_q1 '
-                'WHERE "Certified IDR Entity" IS NOT NULL AND "Certified IDR Entity" != \'\''
-            ).fetchone()[0]
-            target_tables = ["v_emergency_2025_q1"] if cnt > 0 else []
-        except Exception:
-            target_tables = []
+        # Pick first available emergency view that has Certified IDR Entity data
+        target_tables = []
+        for tbl in con.execute(
+            "SELECT table_name FROM information_schema.tables "
+            "WHERE table_name LIKE 'v_emergency_%' ORDER BY table_name"
+        ).fetchall():
+            try:
+                cnt = con.execute(
+                    f'SELECT COUNT(*) FROM {tbl[0]} '
+                    'WHERE "Certified IDR Entity" IS NOT NULL AND "Certified IDR Entity" != \'\''
+                ).fetchone()[0]
+                if cnt > 0:
+                    target_tables.append(tbl[0])
+                    break
+            except Exception:
+                continue
         cols = ["Certified IDR Entity"]
     else:
         con.close()
@@ -365,8 +395,17 @@ def compute_stats(period="2023 Q1"):
     stats = {}
     disclaimer = "IDR data is not representative of all out-of-network healthcare services."
 
-    period_map = {"2023 Q1": "v_emergency_2023_q1", "2025 Q1": "v_emergency_2025_q1"}
-    view = period_map.get(period, "v_emergency_2023_q1")
+    # Resolve the emergency-view name for the requested period (e.g. "2023 Q1"
+    # -> v_emergency_2023_q1). Fall back to first available period view.
+    m = re.match(r"(\d{4})\s+Q([1-4])", period)
+    if m:
+        view = f"v_emergency_{m.group(1)}_q{m.group(2)}"
+    else:
+        views = con.execute(
+            "SELECT table_name FROM information_schema.tables "
+            "WHERE table_name LIKE 'v_emergency_%' ORDER BY table_name"
+        ).fetchall()
+        view = views[0][0] if views else "v_emergency_2023_q1"
 
     # Total disputes
     total = con.execute("SELECT COUNT(*) FROM " + view).fetchone()[0]
@@ -573,12 +612,15 @@ def entity_dashboard(entity_type, entity_name):
     """Entity-specific dashboard page."""
     con = get_db()
 
-    view = "v_emergency_2023_q1"
-    periods = con.execute(
-        "SELECT DISTINCT reporting_period FROM v_emergency_2023_q1 ORDER BY reporting_period"
+    # Resolve an emergency view: prefer one containing Certified IDR Entity
+    # data when entity_type == idr_entity; otherwise first available period.
+    emergency_views = con.execute(
+        "SELECT table_name FROM information_schema.tables "
+        "WHERE table_name LIKE 'v_emergency_%' ORDER BY table_name"
     ).fetchall()
-    period = periods[0][0] if periods else "2023 Q1"
-    view = "v_emergency_2023_q1"
+    view = emergency_views[0][0] if emergency_views else "v_emergency_2023_q1"
+    period = view.split("_q")[0].replace("v_emergency_", "").replace("_", " ")
+    # period now like "2023 Q1"
 
     dashboard = {}
 
@@ -590,20 +632,24 @@ def entity_dashboard(entity_type, entity_name):
             where_cond = '"Health Plan/Issuer Name" = ?'
             params = [entity_name]
         elif entity_type == "idr_entity":
-            try:
-                cnt = con.execute(
-                    'SELECT COUNT(*) FROM v_emergency_2025_q1 '
-                    'WHERE "Certified IDR Entity" = ?',
-                    [entity_name]
-                ).fetchone()[0]
-                if cnt > 0:
-                    view = "v_emergency_2025_q1"
-                    where_cond = '"Certified IDR Entity" = ?'
-                    params = [entity_name]
-                else:
-                    where_cond = '("Provider/Facility Name" = ? OR "Provider/Facility Group Name" = ?)'
-                    params = [entity_name, entity_name]
-            except Exception:
+            # Use a view that actually has Certified IDR Entity populated
+            idr_view = None
+            for ev in emergency_views:
+                try:
+                    cnt = con.execute(
+                        f'SELECT COUNT(*) FROM {ev[0]} '
+                        'WHERE "Certified IDR Entity" IS NOT NULL AND "Certified IDR Entity" != \'\''
+                    ).fetchone()[0]
+                    if cnt > 0:
+                        idr_view = ev[0]
+                        break
+                except Exception:
+                    continue
+            if idr_view:
+                view = idr_view
+                where_cond = '"Certified IDR Entity" = ?'
+                params = [entity_name]
+            else:
                 where_cond = '("Provider/Facility Name" = ? OR "Provider/Facility Group Name" = ?)'
                 params = [entity_name, entity_name]
 
@@ -724,11 +770,62 @@ def methodology():
 
 @app.route("/data_status")
 def data_status():
-    """Data status page."""
+    """Data status page — coverage, record counts, source links, gaps."""
     con = get_db()
 
     period_list = get_available_periods()
 
+    # Build coverage info per period from idr.duckdb (dataset_versions) + parquet files
+    import duckdb as _duckdb
+    from pathlib import Path as _Path
+    duckdb_dir = _Path(__file__).resolve().parents[1] / "data"
+    idr_con = _duckdb.connect(str(duckdb_dir / "idr.duckdb"))
+    coverage = []
+    dv_rows = idr_con.execute(
+        "SELECT release_period, source_url, source_file, row_count, status, checksum_sha256 "
+        "FROM dataset_versions ORDER BY release_period"
+    ).fetchall()
+    idr_con.close()
+
+    dv_by_period = {}
+    for r in dv_rows:
+        dv_by_period.setdefault(r[0], []).append(r)
+
+    expected_periods = [
+        f"{y} Q{q}" for y in (2023, 2024, 2025) for q in range(1, 5)
+    ]
+    missing_periods = [p for p in expected_periods if p not in period_list]
+
+    for period in period_list:
+        versions = dv_by_period.get(period, [])
+        # Total emergency rows for the period (sum across tables)
+        totals = {p: 0 for p in ("Emergency", "Air Ambulance", "QPA & Offers", "Contents")}
+        source_url = None
+        checksum = None
+        for v in versions:
+            source_url = v[1]
+            checksum = v[5]
+            name_lower = (v[2] or "").lower()
+            if "air ambulance" in name_lower:
+                totals["Air Ambulance"] = v[3] or 0
+            elif "qpa" in name_lower:
+                totals["QPA & Offers"] = v[3] or 0
+            elif "contents" in name_lower:
+                totals["Contents"] = v[3] or 0
+            else:
+                totals["Emergency"] = v[3] or 0
+        coverage.append({
+            "period": period,
+            "emergency_rows": totals["Emergency"],
+            "air_ambulance_rows": totals["Air Ambulance"],
+            "qpa_rows": totals["QPA & Offers"],
+            "total_rows": sum(totals.values()),
+            "status": versions[0][4] if versions else None,
+            "source_url": source_url,
+            "checksum_sha256": (checksum[:16] + "…") if checksum else None,
+        })
+
+    # Row counts for emergency views
     view_info = []
     emergency_views = con.execute(
         "SELECT table_name FROM information_schema.tables "
@@ -754,6 +851,8 @@ def data_status():
         nav=NAV_LINKS,
         available_periods=period_list,
         views=view_info,
+        coverage=coverage,
+        missing_periods=missing_periods,
     )
 
 
@@ -835,9 +934,19 @@ def api_compare():
     period2 = flask.request.args.get("p2", "2025 Q1")
 
     con = get_db()
-    period_map = {"2023 Q1": "v_emergency_2023_q1", "2025 Q1": "v_emergency_2025_q1"}
-    view1 = period_map.get(period1, "v_emergency_2023_q1")
-    view2 = period_map.get(period2, "v_emergency_2025_q1")
+    # Resolve view name per period (v_emergency_YYYY_q#); fall back to
+    # first available emergency view if period doesn't match pattern.
+    def resolve_view(p):
+        m = re.match(r"(\d{4})\s+Q([1-4])", p)
+        if m:
+            return f"v_emergency_{m.group(1)}_q{m.group(2)}"
+        views = con.execute(
+            "SELECT table_name FROM information_schema.tables "
+            "WHERE table_name LIKE 'v_emergency_%' ORDER BY table_name"
+        ).fetchall()
+        return views[0][0] if views else "v_emergency_2023_q1"
+    view1 = resolve_view(period1)
+    view2 = resolve_view(period2)
 
     def side_stats(view, entity_name):
         if entity_name:

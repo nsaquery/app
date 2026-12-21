@@ -5,7 +5,14 @@
   "share": "disabled",
   "permission": {
     "edit": "allow",
-    "bash": { "git *": "allow", "python *": "allow", "rm *": "deny" },
+    "bash": { 
+      "git *": "allow", 
+      "python *": "allow", 
+      "curl *": "allow", 
+      "wget *": "allow", 
+      "pip *": "allow", 
+      "rm *": "deny" 
+    },
     "external_directory": { "~/*": "deny" }
   }
 }

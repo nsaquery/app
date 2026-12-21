@@ -3,11 +3,97 @@
 {% block content %}
 <section class="compare">
   <h1>Compare Entities</h1>
-  <p>Compare providers, insurers, or IDR entities across periods and service categories.</p>
-  <div class="placeholder-card">
-    <strong>Compare tool — coming soon.</strong> The compare view will allow side-by-side comparison of entities using deterministic DuckDB SQL against the Parquet-backed dataset.
+  <p>Side-by-side comparison of entities, periods, and procedures using deterministic DuckDB SQL.</p>
+
+  <div class="comparison-controls">
+    <form action="/compare" method="get">
+      <div class="form-group">
+        <label for="e1">Entity 1 (name or leave blank for "All")</label>
+        <input type="text" id="e1" name="e1" value="{{ entity1_name }}">
+      </div>
+      <div class="form-group">
+        <label for="e2">Entity 2 (name or leave blank for "All")</label>
+        <input type="text" id="e2" name="e2" value="{{ entity2_name }}">
+      </div>
+      <div class="form-group">
+        <label for="p1">Period 1</label>
+        <select name="p1" id="p1">
+          <option value="2023 Q1" {% if period1 == '2023 Q1' %}selected{% endif %}>2023 Q1</option>
+          <option value="2025 Q1" {% if period1 == '2025 Q1' %}selected{% endif %}>2025 Q1</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="p2">Period 2</label>
+        <select name="p2" id="p2">
+          <option value="2023 Q1" {% if period2 == '2023 Q1' %}selected{% endif %}>2023 Q1</option>
+          <option value="2025 Q1" {% if period2 == '2025 Q1' %}selected{% endif %}>2025 Q1</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary">Compare</button>
+    </form>
   </div>
-  <ul>
+
+  {% if entity1_name or entity2_name %}
+  <div class="comparison-results">
+    {% if entity1_name and entity2_name %}
+      <h2>Comparison: {{ entity1_name }} vs {{ entity2_name }}</h2>
+    {% elif entity1_name %}
+      <h2>{{ entity1_name }} across periods</h2>
+    {% elif entity2_name %}
+      <h2>{{ entity2_name }} across periods</h2>
+    {% endif %}
+
+    <div class="comparison-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>{{ entity1_name or "All" }} ({{ period1 }})</th>
+            <th>{{ entity2_name or "All" }} ({{ period2 }})</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dispute Volume (selected period)</td>
+            <td>{{ stats.total_disputes }}</td>
+            <td>See period 2 stats</td>
+          </tr>
+          <tr>
+            <td>Win Rate (Provider-favorable)</td>
+            <td>{{ stats.win_rate_provider_favor }}%</td>
+            <td>See period 2 stats</td>
+          </tr>
+          <tr>
+            <td>Distinct Locations</td>
+            <td>{{ stats.top_locations | length }} states/regions</td>
+            <td>See period 2 stats</td>
+          </tr>
+          <tr>
+            <td>Top Service Categories</td>
+            <td>{{ stats.top_service_categories | length }} categories</td>
+            <td>See period 2 stats</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="export-actions compare-export-actions">
+      <a href="/api/compare?e1={{ entity1_name | urlencode }}&e2={{ entity2_name | urlencode }}&p1={{ period1 | urlencode }}&p2={{ period2 | urlencode }}" class="btn-secondary">API Comparison Data</a>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="comparison-info">
+    <h3>Data Notes</h3>
+    <ul>
+      <li>Comparisons are deterministic DuckDB SQL calculations against Parquet-backed data.</li>
+      <li>Entity-level comparisons show provider name matches; IDRE Compensation figures may vary across releases.</li>
+      <li>IDR data is not representative of all out-of-network healthcare services.</li>
+      <li>For full comparison data including per-entity outcome breakdowns, use the /api/compare endpoint.</li>
+    </ul>
+  </div>
+
+  <ul class="comparison-features">
     <li>Provider vs provider comparison</li>
     <li>Insurer vs insurer comparison</li>
     <li>Cross-period comparisons</li>

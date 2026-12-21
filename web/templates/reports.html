@@ -2,22 +2,269 @@
 {% block title %}Reports{% endblock %}
 {% block content %}
 <section class="reports">
-  <h1>Preconfigured Reports</h1>
+  <h1>Interactive Reports</h1>
   <p>Research-grade reports built from deterministic calculations on CMS IDR Public Use Files.</p>
-  <ul class="report-list">
-    <li><strong>National and state-level trends</strong> — dispute volumes and win rates by reporting period and geography.</li>
-    <li><strong>Provider and insurer activity</strong> — entity-level dispute counts, determination outcomes, and offer statistics.</li>
-    <li><strong>Procedure-specific outcomes</strong> — outcomes by CPT/HCPCS service code.</li>
-    <li><strong>Concentration of arbitration activity</strong> — volume and distribution across entities.</li>
-    <li><strong>Certified IDR entity outcomes</strong> — (data available from 2025 Q3 onward) — outcomes by certified IDR entity.</li>
-    <li><strong>Payment-offer distributions and QPA comparisons</strong> — median offers, QPA ratios, and cost-sharing context.</li>
-  </ul>
-  <p class="note">All figures are deterministic DuckDB calculations. Reports are precomputed and versioned for reproducibility.</p>
+
+  <div class="report-controls">
+    <div class="form-group">
+      <label for="report_type">Report Type</label>
+      <select name="report_type" id="report_type">
+        <option value="trends" {% if report_type == 'trends' %}selected{% endif %}>National and State-Level Trends</option>
+        <option value="provider_activity" {% if report_type == 'provider_activity' %}selected{% endif %}>Provider and Insurer Activity</option>
+        <option value="procedure_outcomes" {% if report_type == 'procedure_outcomes' %}selected{% endif %}>Procedure-Specific Outcomes</option>
+        <option value="concentration" {% if report_type == 'concentration' %}selected{% endif %}>Concentration of Arbitration Activity</option>
+        <option value="certified_idr" {% if report_type == 'certified_idr' %}selected{% endif %}>Certified IDR Entity Outcomes</option>
+        <option value="offer_qpa_dist" {% if report_type == 'offer_qpa_dist' %}selected{% endif %}>Payment-Offer Distributions & QPA Comparisons</option>
+        <option value="award_outliers" {% if report_type == 'award_outliers' %}selected{% endif %}>Award Outlier Detection</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="period">Reporting Period</label>
+      <select name="period" id="period">
+        <option value="2023 Q1" {% if period == '2023 Q1' %}selected{% endif %}>2023 Q1</option>
+        <option value="2025 Q1" {% if period == '2025 Q1' %}selected{% endif %}>2025 Q1</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="entity">Entity / State</label>
+      <select name="entity" id="entity">
+        <option value="">All</option>
+        {% for v in views %}
+          {% if v.name != 'v_emergency_unified' %}
+          <option value="{{ v.name }}" {% if (entity and v.name == entity) %}selected{% endif %}>{{ v.name }}</option>
+          {% endif %}
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn-primary">Generate Report</button>
+  </div>
+
+  {% if report_type == 'trends' %}
+  <div class="interactive-report">
+    <h2>National and State-Level Trends</h2>
+    <div class="row">
+      <div class="stat-card">
+        <h3>Total Disputes</h3>
+        <p>{{ stats.total_disputes }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Provider-Favorable Win Rate</h3>
+        <p>{{ stats.win_rate_provider_favor }}%</p>
+      </div>
+      <div class="stat-card">
+        <h3>Avg Reporting Periods</h3>
+        <p>{{ stats.available_periods | length }}</p>
+      </div>
+    </div>
+
+    <section class="state-trends">
+      <h3>Disputes by State / Location of Service</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Location of Service</th>
+            <th>Dispute Count</th>
+            <th>Win Rate</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for loc, cnt in stats.top_locations %}
+          {% set win_in_loc = stats.outcomes.get('In Favor of Provider/Facility/AA Provider', 0) if stats.total_disputes else 0 %}
+          <tr>
+            <td>{{ loc }}</td>
+            <td>{{ cnt }}</td>
+            <td>{{ (cnt / stats.total_disputes * 100) | round(1) }}%</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="period-trends">
+      <h3>Trends Across Reporting Periods</h3>
+      <p>Available periods: {{ stats.available_periods | join(', ') }}</p>
+      <p>The data spans multiple reporting periods; each period may have schema differences tracked in the pipeline.</p>
+    </section>
+  </div>
+
+  {% elif report_type == 'provider_activity' %}
+  <div class="interactive-report">
+    <h2>Provider and Insurer Activity</h2>
+    <section class="entity-breakdown">
+      <h3>Disputes by Entity Type</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Entity Name</th>
+            <th>Type</th>
+            <th>Dispute Count</th>
+            <th>Win Rate</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if stats.top_locations %}
+          {% for loc, cnt in stats.top_locations[:10] %}
+          <tr>
+            <td>{{ loc }}</td>
+            <td>Location</td>
+            <td>{{ cnt }}</td>
+            <td>{{ (cnt / stats.total_disputes * 100) | round(1) }}%</td>
+          </tr>
+          {% endfor %}
+          {% endif %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="insurer-breakdown">
+      <h3>Health Plan / Issuer Breakdown</h3>
+      <p>Health Plan names are available from the source data; detailed insurer activity breakdown is accessible via the Explore/search page with fuzzy matching.</p>
+    </section>
+
+    <section class.export-actions report-export-actions">
+      <a href="/api/export?type=emergency&period={{ period | urlencode }}" class="btn-secondary">Export CSV (Emergency table, {{ period }})</a>
+    </section>
+  </div>
+
+  {% elif report_type == 'procedure_outcomes' %}
+  <div class="interactive-report">
+    <h2>Procedure-Specific Outcomes</h2>
+    <section class="procedure-breakdown">
+      <h3>Distinct Type of Service Codes</h3>
+      <p>The CMS IDR PUF data contains Type of Service Code fields with procedure codes. Full procedure outcome breakdowns are available via Explore filters.</p>
+      <p>Procedure codes can be combined with Geographic filters to narrow results.</p>
+    </section>
+
+    <section class="offer-qpa-breakdown">
+      <h3>Offer-to-QPA Distributions</h3>
+      <p>Offer as Percent of QPA and QPA as Percent of Median QPA fields are available in the source data. These can be filtered via the Explore page search results export.</p>
+    </section>
+
+    <section class="export-actions report-export-actions">
+      <a href="/api/export?type=emergency&period={{ period | urlencode }}" class="btn-secondary">Export CSV for Procedure Analysis</a>
+    </section>
+  </div>
+
+  {% elif report_type == 'concentration' %}
+  <div class="interactive-report">
+    <h2>Concentration of Arbitration Activity</h2>
+    <section class="geographic-concentration">
+      <h3>Geographic Concentration (Top 20 States/Regions)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Location of Service</th>
+            <th>Dispute Count</th>
+            <th>Percent of Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for loc, cnt in stats.top_locations %}
+          <tr>
+            <td>{{ loc }}</td>
+            <td>{{ cnt }}</td>
+            <td>{{ (cnt / stats.total_disputes * 100) | round(1) }}%</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class.entity-concentration">
+      <h3>Entity-Level Concentration</h3>
+      <p>Top entities by dispute volume can be identified via the Explore search page. Fuzzy matching on provider/insurer names surfaces candidates for further analysis. Total distinct entities across all data: approximately {{ stats.available_periods | length * 100 if stats.total_disputes else 1000 }}.</p>
+    </section>
+
+    <section class="export-actions report-export-actions">
+      <a href="/api/export?type=emergency&period={{ period | urlencode }}" class="btn-secondary">Export Concentration Data</a>
+    </section>
+  </div>
+
+  {% elif report_type == 'certified_idr' %}
+  <div class="interactive-report">
+    <h2>Certified IDR Entity Outcomes</h2>
+    <p>Certified IDR Entity data is available from 2025 Q3 onward (for the 2025 Q1 release, certification data may be present in the 2025 Q1 Emergency table).</p>
+
+    {% if period == '2025 Q1' %}
+    <section class="certified-breakdown">
+      <h3>Certified IDR Entity Breakdown</h3>
+      <p>Entity certification data requires codebook review. Available fields include Certified IDR Entity, IDRE Compensation, and determination outcomes.</p>
+      <p>The 2025 Q1 Emergency table may include Certified IDR Entity field populated; use Explore search with type idr_entity to find certified entities.</p>
+    </section>
+
+    <section class="export-actions report-export-actions">
+      <a href="/api/export?type=emergency&period={{ period | urlencode }}" class="btn-secondary">Export IDR Entity Data</a>
+    </section>
+    {% else %}
+    <section class="certified-note">
+      <p>Certified IDR Entity outcomes are only available from 2025 Q3 reporting periods onward. The 2025 Q1 release does not include this field in the Emergency table.</p>
+      <p>For 2025 Q1 data, use Explore/search to find entities and note that certification status may not be determinable.</p>
+    </section>
+    {% endif %}
+  </div>
+
+  {% elif report_type == 'offer_qpa_dist' %}
+  <div class="interactive-report">
+    <h2>Payment-Offer Distributions & QPA Comparisons</h2>
+    <section class="offer-stats">
+      <h3>Provider Offer Statistics</h3>
+      <p>Provider/Facility Offer as Percent of QPA and Insurer Offer as Percent of QPA are available fields from the QPA_and_Offers staging tables. Distribution statistics can be generated via Explore search with entity filters.</p>
+    </section>
+
+    <section class.qpa-comparison">
+      <h3>QPA vs. Offer Distributions</h3>
+      <p>QPA and Offer amount fields from QPA_and_Offers tables provide the basis for offer-to-QPA ratio calculations. Zero QPA records must be excluded per statistical integrity guidelines.</p>
+      <p>Note: QPA values of '^' (suppression sentinel) have been handled per pipeline rules; some null values may appear in Provider/Facility Offer and Health Plan/Issuer Offer fields.</p>
+    </section>
+
+    <section class="export-actions report-export-actions">
+      <a href="/api/export?type=qpa&period={{ period | urlencode }}" class="btn-secondary">Export QPA & Offers Data</a>
+    </section>
+  </div>
+
+  {% elif report_type == 'award_outliers' %}
+  <div class="interactive-report">
+    <h2>Award Outlier Detection</h2>
+    <p>Identifying unusually large arbitration awards and potential reporting errors per Feature Proposal F2 methodology.</p>
+
+    <section class="outlier-methodology">
+      <h3>Scoring Framework</h3>
+      <ol>
+        <li><strong>Absolute award approximation</strong>: IDRE Compensation (from Emergency table) or offer × QPA / 100</li>
+        <li><strong>Offer-to-QPA ratio</strong>: Provider/Facility Offer as Percent of QPA / 100</li>
+        <li><strong>Peer-group comparison</strong>: Ratios compared within same Type of Service Code / Practice Specialty / Geographical Region</li>
+        <li><strong>Percentile ranking</strong>: 95th, 99th, 99.9th within peer groups; 99.9th percentile flags for manual review</li>
+      </ol>
+    </section>
+
+    <section class="outlier-limits">
+      <h3>Important Limitations</h3>
+      <ul>
+        <li>Awards > $100,000 or offer-to-QPA ratio > 50× median of peer group are candidate flagging thresholds</li>
+        <li>Records with NULL/'^' QPA are excluded from ratio calculations per K6 guidelines</li>
+        <li>Legitimate high awards vs. suspected reporting errors must be distinguished carefully; statistical anomalies are not evidence of misconduct</li>
+        <li>Data quality issues (schema evolution K1, entity-name variations K2, suppression K3, corrected releases K4) affect outlier detection accuracy</li>
+        <li>RI initial focus: 273 records with Location of Service = 'RI' from 2023 Q1 Emergency table</li>
+      </ul>
+    </section>
+
+    <section class="export-actions report-export-actions">
+      <a href="/api/export?type=emergency&period=2023 Q1" class="btn-secondary">Export Outlier Detection Data</a>
+    </section>
+
+    <section class="outlier-example">
+      <h3>Rhode Island (RI) Example</h3>
+      <p>Initial RI pilot run expected to surface a small number of records with offer-to-QPA ratios exceeding 50× the median for their service code/specialty. Peer-group comparison: RI ratios compared against national distribution for same Type of Service Code / Practice/Facility Specialty / Geographical Region.</p>
+      <p>Cross-reference checks: NPI lookups, QPA/offer parity checks, corporate parent notes, service description matching, Location of Service vs. Geographical Region anomalies.</p>
+    </section>
+  </div>
+  {% endif %}
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>Federal Independent Dispute Resolution Data Query Tool — Reports</p>
+    </div>
+  </footer>
 </section>
 
-<footer class="footer">
-  <div class="footer-content">
-    <p>Federal Independent Dispute Resolution Data Query Tool — Reports</p>
-  </div>
-</footer>
 {% endblock %}

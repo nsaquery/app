@@ -3,31 +3,74 @@
 {% block content %}
 <section class="data-status">
   <h1>Data Status</h1>
-  
-  <section class="periods">
-    <h2>Available Reporting Periods</h2>
-    <ul class="period-list">
+  <p>Status of CMS Federal IDR Public Use File datasets available in the query application.</p>
+
+  <section class="available-periods">
+    <h3>Available Reporting Periods</h3>
+    <p>The application currently supports the following reporting periods from CMS Federal IDR PUFs:</p>
+    <ul>
       {% for p in available_periods %}
         <li>{{ p }}</li>
       {% endfor %}
     </ul>
   </section>
 
-  <section class="data-notes">
-    <h2>Data Notes</h2>
-    <ul>
-      <li>Data sourced from CMS Federal IDR Public Use Files covering calendar years 2023, 2024, and 2025.</li>
-      <li>Three reporting categories: OON Emergency &amp; Non-Emergency, OON Air Ambulance, QPA and Offers.</li>
-      <li>Beginning with the PUF covering 2025 Q3 and Q4, each dispute line item includes the name of the certified IDR entity.</li>
-      <li>Small cell counts and privacy-protected values may be suppressed in CMS source data.</li>
-      <li>No generative AI is used for statistical calculations.</li>
-    </ul>
+  <section class="available-views">
+    <h3>Available Database Views / Tables</h3>
+    <p>The application queries DuckDB views backed by Parquet files in <code>/data/parquet/</code>:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>View Name</th>
+          <th>Row Count</th>
+          <th>Column Count</th>
+          <th>Key Fields</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for view in views %}
+        <tr>
+          <td>{{ view.name }}</td>
+          <td>{{ view.row_count }}</td>
+          <td>{{ view.column_count }}</td>
+          <td>{{ view.columns | join(', ') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="note">Additional views (e.g., <code>v_emergency_unified</code>) aggregate data across available reporting periods. Schema evolution across CMS releases is tracked in the ingestion pipeline.</p>
   </section>
-</section>
 
-<footer class="footer">
-  <div class="footer-content">
-    <p>Federal Independent Dispute Resolution Data Query Tool — Data Status</p>
-  </div>
-</footer>
+  <section class="dataset-summary">
+    <h3>Dataset Summary</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Emergency / Non-Emergency OON Table</td>
+          <td>The main IDR dispute table (65,271 records in 2023 Q1). Contains dispute outcomes, determinations, provider/insurer affiliation, service codes, geography, and financial fields (IDRE Compensation, QPA, Offers).</td>
+        </tr>
+        <tr>
+          <td>Air Ambulance OON Table</td>
+          <td>Air ambulance-specific IDR disputes</td>
+        </tr>
+        <tr>
+          <td>QPA and Offers Table</td>
+          <td>Qualifying Payment Amount and offer amount fields</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>Federal Independent Dispute Resolution Data Query Tool — Data Status</p>
+    </div>
+  </footer>
+</section>
 {% endblock %}

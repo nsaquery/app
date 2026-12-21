@@ -5,25 +5,65 @@
   <h1>Downloads</h1>
   <p>Export data from the CMS IDR Public Use Files as CSV or Excel with reproducibility metadata.</p>
 
-  <div class="form-group">
-    <label for="format">Format</label>
-    <select name="format" id="format" onchange="this.form.submit()">
-      <option value="csv" {% if output_type == 'emergency' or output_type == 'qpa' %}selected{% endif %}>CSV</option>
-      <option value="excel" {% if output_type == 'qpa' %}selected{% endif %}>Excel (.xlsx)</option>
-    </select>
+  <div class="download-controls">
+    <div class="form-group">
+      <label for="export_type">Format</label>
+      <select name="type" id="export_type" onchange="this.form.submit()">
+        <option value="csv" {% if export_type == 'csv' %}selected{% endif %}>CSV (.csv)</option>
+        <option value="excel" {% if export_type == 'excel' %}selected{% endif %}>Excel (.xlsx)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="period">Reporting Period</label>
+      <select name="period" id="period" onchange="this.form.submit()">
+        <option value="2023 Q1" {% if period == '2023 Q1' %}selected{% endif %}>2023 Q1</option>
+        <option value="2025 Q1" {% if period == '2025 Q1' %}selected{% endif %}>2025 Q1</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="data_type">Data Type</label>
+      <select name="data_type" id="data_type" onchange="this.form.submit()">
+        <option value="emergency" {% if data_type == 'emergency' %}selected{% endif %}>Emergency / Non-Emergency OON</option>
+        <option value="qpa" {% if data_type == 'qpa' %}selected{% endif %}>QPA and Offers</option>
+      </select>
+    </div>
   </div>
 
-  <div class="form-group">
-    <label for="period">Reporting period</label>
-    <select name="period" id="period" onchange="this.form.submit()">
-      {% for p in available_periods %}
-        <option value="{{ p }}" {% if p == period.replace(" ", "_").replace("Q", "q") %}selected{% endif %}>{{ p }}</option>
-      {% endfor %}
-    </select>
+  <div class="download-actions">
+    {% if export_type == 'csv' %}
+    <a href="/api/export?period={{ period | urlencode }}&type={{ data_type }}" class="btn-primary">Download CSV</a>
+    {% else %}
+    <a href="/api/excel?period={{ period | urlencode }}&type={{ data_type }}" class="btn-primary">Download Excel</a>
+    {% endif %}
   </div>
 
-  <button type="submit" class="btn-primary">Download</button>
-</form>
+  <div class="export-meta">
+    <h3>Reproducibility Metadata</h3>
+    <p>Exports include an <code>X-Export-Metadata</code> header containing:</p>
+    <ul>
+      <li><strong>schema_version</strong>: Pipeline and report schema version</li>
+      <li><strong>generated_utc</strong>: Timestamp of export generation (UTC)</li>
+      <li><strong>data_period</strong>: Reporting period of exported data</li>
+      <li><strong>source_tables</strong>: DuckDB views used as source</li>
+      <li><strong>filter_period</strong>: Period filter applied</li>
+      <li><strong>row_count_limit</strong>: Maximum rows exported</li>
+      <li><strong>export_id</strong>: Unique export identifier</li>
+    </ul>
+    <p>Export headers can be inspected with browser developer tools or <code>curl -I</code>.</p>
+  </div>
+
+  <section class="download-notice">
+    <h3>Export Notes</h3>
+    <ul>
+      <li>CSV and Excel exports include reproducibility metadata in the response header <code>X-Export-Metadata</code>.</li>
+      <li>Each export is limited to 10,000 rows by default. Use Explore filters to narrow results before exporting.</li>
+      <li>Exports do not modify underlying Parquet or DuckDB data files.</li>
+      <li>No user account is required to download data.</li>
+    </ul>
+  </section>
+</section>
 
 <footer class="footer">
   <div class="footer-content">

@@ -11,6 +11,17 @@
 
 <section class="stats-section">
   <div class="row">
+    {% if selected_period %}
+      <div class="stat-card">
+        <h3>Selected Period</h3>
+        <p>{{ selected_period }}</p>
+      </div>
+    {% else %}
+      <div class="stat-card">
+        <h3>Default Period</h3>
+        <p>2023 Q1</p>
+      </div>
+    {% endif %}
     {% for key, value in stats.items() %}
       <div class="stat-card">
         <h3>{{ key | replace('_', ' ') | title }}</h3>
@@ -24,4 +35,10 @@
   <h3>Methodology</h3>
   <p>Data sourced from CMS Federal IDR Public Use Files. Results produced by deterministic calculations. Website developed with AI assistance — see Methodology page for full details.</p>
 </section>
+
+<footer class="footer">
+  <div class="footer-content">
+    <small>Independent research website — not affiliated with government</small>
+  </div>
+</footer>
 {% endblock %}

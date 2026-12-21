@@ -1,0 +1,86 @@
+{
+  "2023 Q1": {
+    "emergency_n_e": 65271,
+    "air_ambulance": 2736,
+    "qpa_offers": 68007,
+    "contents": 6,
+    "total": 136020
+  },
+  "2023 Q2": {
+    "emergency_n_e": 113121,
+    "air_ambulance": 3398,
+    "qpa_offers": 116519,
+    "contents": 6,
+    "total": 233044
+  },
+  "2023 Q3": {
+    "emergency_n_e": 76540,
+    "air_ambulance": 3356,
+    "qpa_offers": 79896,
+    "contents": 6,
+    "total": 159798
+  },
+  "2023 Q4": {
+    "emergency_n_e": 78438,
+    "air_ambulance": 2466,
+    "qpa_offers": 80904,
+    "contents": 6,
+    "total": 161814
+  },
+  "2024 Q1": {
+    "emergency_n_e": 186533,
+    "air_ambulance": 4660,
+    "qpa_offers": 191193,
+    "contents": 6,
+    "total": 382392
+  },
+  "2024 Q2": {
+    "emergency_n_e": 377786,
+    "air_ambulance": 9233,
+    "qpa_offers": 387019,
+    "contents": 6,
+    "total": 774044
+  },
+  "2024 Q3": {
+    "emergency_n_e": 660860,
+    "air_ambulance": 10104,
+    "qpa_offers": 670964,
+    "contents": 6,
+    "total": 1341934
+  },
+  "2024 Q4": {
+    "emergency_n_e": 947215,
+    "air_ambulance": 13535,
+    "qpa_offers": 960750,
+    "contents": 6,
+    "total": 1921506
+  },
+  "2025 Q1": {
+    "emergency_n_e": 1114674,
+    "air_ambulance": 13398,
+    "qpa_offers": 1128072,
+    "contents": 0,
+    "total": 2256144
+  },
+  "2025 Q2": {
+    "emergency_n_e": 1632680,
+    "air_ambulance": 14349,
+    "qpa_offers": 1647029,
+    "contents": 0,
+    "total": 3294058
+  },
+  "2025 Q3": {
+    "emergency_n_e": 1573101,
+    "air_ambulance": 14852,
+    "qpa_offers": 1587953,
+    "contents": 0,
+    "total": 3175906
+  },
+  "2025 Q4": {
+    "emergency_n_e": 1407684,
+    "air_ambulance": 12296,
+    "qpa_offers": 1419980,
+    "contents": 0,
+    "total": 2839960
+  }
+}

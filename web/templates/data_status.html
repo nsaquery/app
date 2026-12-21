@@ -35,6 +35,7 @@
           <th>Emergency / Non-Emergency Rows</th>
           <th>Air Ambulance Rows</th>
           <th>QPA and Offers Rows</th>
+          <th>Contents Rows</th>
           <th>Total Rows</th>
           <th>Status</th>
           <th>Source URL</th>
@@ -48,6 +49,7 @@
           <td>{{ c.emergency_rows | int }}</td>
           <td>{{ c.air_ambulance_rows | int }}</td>
           <td>{{ c.qpa_rows | int }}</td>
+          <td>{{ c.contents_rows | int }}</td>
           <td>{{ c.total_rows | int }}</td>
           <td>{{ c.status }}</td>
           <td>{{ c.source_url if c.source_url }}</td>
@@ -105,6 +107,10 @@
         <tr>
           <td>QPA and Offers Table</td>
           <td>Qualifying Payment Amount and offer amount fields</td>
+        </tr>
+        <tr>
+          <td>Contents Table</td>
+          <td>IDR PUF reference content table</td>
         </tr>
       </tbody>
     </table>

@@ -771,14 +771,12 @@ def methodology():
 @app.route("/data_status")
 def data_status():
     """Data status page — coverage, record counts, source links, gaps."""
-    con = get_db()
-
     period_list = get_available_periods()
 
-    # Build coverage info per period from idr.duckdb (dataset_versions) + parquet files
-    import duckdb as _duckdb
+    # Build coverage info per period using ACTUAL parquet row counts per table.
     from pathlib import Path as _Path
     duckdb_dir = _Path(__file__).resolve().parents[1] / "data"
+    import duckdb as _duckdb
     idr_con = _duckdb.connect(str(duckdb_dir / "idr.duckdb"))
     coverage = []
     dv_rows = idr_con.execute(
@@ -791,41 +789,41 @@ def data_status():
     for r in dv_rows:
         dv_by_period.setdefault(r[0], []).append(r)
 
-    expected_periods = [
-        f"{y} Q{q}" for y in (2023, 2024, 2025) for q in range(1, 5)
-    ]
+    # Collect actual per-table row counts from DuckDB staging tables per period.
+    period_table_counts_path = Path(__file__).resolve().parents[1] / "period_table_counts.json"
+    import json as _json
+    with open(period_table_counts_path) as _f:
+        saved_counts = _json.load(_f)
+
+    expected_periods = [f"{y} Q{q}" for y in (2023, 2024, 2025) for q in range(1, 5)]
     missing_periods = [p for p in expected_periods if p not in period_list]
 
     for period in period_list:
         versions = dv_by_period.get(period, [])
-        # Total emergency rows for the period (sum across tables)
-        totals = {p: 0 for p in ("Emergency", "Air Ambulance", "QPA & Offers", "Contents")}
         source_url = None
         checksum = None
-        for v in versions:
-            source_url = v[1]
-            checksum = v[5]
-            name_lower = (v[2] or "").lower()
-            if "air ambulance" in name_lower:
-                totals["Air Ambulance"] = v[3] or 0
-            elif "qpa" in name_lower:
-                totals["QPA & Offers"] = v[3] or 0
-            elif "contents" in name_lower:
-                totals["Contents"] = v[3] or 0
-            else:
-                totals["Emergency"] = v[3] or 0
+        status = None
+        row_count = None
+        if versions:
+            source_url = versions[0][1]
+            checksum = versions[0][5]
+            status = versions[0][4]
+            row_count = versions[0][3]
+        sc = saved_counts.get(period, {"emergency_n_e":0,"air_ambulance":0,"qpa_offers":0,"contents":0,"total":0})
         coverage.append({
             "period": period,
-            "emergency_rows": totals["Emergency"],
-            "air_ambulance_rows": totals["Air Ambulance"],
-            "qpa_rows": totals["QPA & Offers"],
-            "total_rows": sum(totals.values()),
-            "status": versions[0][4] if versions else None,
+            "emergency_rows": sc["emergency_n_e"],
+            "air_ambulance_rows": sc["air_ambulance"],
+            "qpa_rows": sc["qpa_offers"],
+            "contents_rows": sc["contents"],
+            "total_rows": sc["total"],
+            "status": status,
             "source_url": source_url,
             "checksum_sha256": (checksum[:16] + "…") if checksum else None,
         })
 
-    # Row counts for emergency views
+    # Row counts for emergency views (for debugging / technical detail)
+    con = get_db()
     view_info = []
     emergency_views = con.execute(
         "SELECT table_name FROM information_schema.tables "
@@ -843,7 +841,6 @@ def data_status():
             })
         except Exception:
             continue
-
     con.close()
 
     return flask.render_template(

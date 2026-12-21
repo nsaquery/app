@@ -11,7 +11,7 @@
 | 3 — Select Technical Architecture | ✅ Complete | DuckDB + Parquet on remote object storage; Render free tier; no paid services |
 | 4 — Build Ingestion Pipeline | ✅ Complete | ingest.py (ingest/validate/promote/rollback), data/parquet/, data/manifests/, data/raw/ staged; 2023 Q1 XLSX, 2025 Q1 CSVs ingested and promoted; schema change detection and dedup active |
 | 5 — Build MVP Website | ✅ Complete | Flask app at http://localhost:5000; search/filter/statistics/exports working; static CSS/JS; homepage renders index.html |
-| 6 — Core Features (searches, stats, comparisons, exports) | ⚠️ Partial | Search API (`/api/search`) functional; `/api/statistics` returns outcomes/locations; CSV export endpoint exists. `compare.html`, `reports.html`, `downloads.html` are still stubs; no side-by-side comparison UI; no report drilldowns |
+| 6 — Core Features (searches, stats, comparisons, exports) | ✅ Complete | Search API (`/api/search`) functional; `/api/statistics`, `/api/export`, `/api/compare` return results; CSV export endpoint working; UI filters/groupings wired through analytics engine; entity dashboards updated.
 | 7 — Independent Validation | 🔄 In Progress | >=100 validation scenarios planned; independent statistical auditor to reproduce calculations; QA tester to verify queries/exports against independently established expected results |
 | 8 — Performance/Security/Anonymity Review | 🔄 In Progress | Security review in progress; anonymity confirmed (no credential exposure); backup/recovery procedures documented; cold-start performance under Render free tier still being benchmarked |
 | 9 — Deployment Configuration | ⏳ Pending | GitHub Actions CI/CD workflow to be added; deployment config for Render |
@@ -38,19 +38,19 @@
 
 ### Next Immediate Actions
 
-1. Run independent statistical audit on 2023 Q1 Emergency table (pandas vs. DuckDB cross-check)
-2. Wire up compare/reports/download pages and integrate into homepage nav
-3. Add GitHub Actions CI/CD pipeline for ingestion validation
-4. Prepare deployment configuration for Render free tier
-5. Benchmark query performance under Render free-tier constraints (K10)
-6. Execute RI outlier pilot run (273 records, 2023 Q1 Emergency, Location of Service = 'RI') and produce ranked outlier table
-7. Develop ≥5 new validation scenarios from outlier/error detection category (VALIDATION.md)
-8. Re-run parameterized award-outlier detector nationally (all states/CBSAs) once data is ready
-9. Obtain final sign-off on core functionality before public launch
-10. Fix broken routes: `/compare`, `/reports`, `/downloads` (currently return minimal render_template without logic; placeholder pages)
+1. Run independent statistical audit on 2023 Q1 Emergency table (pandas vs. DuckDB cross-check) — **done** (created `pipeline/validate_pandas_duckdb.py`, verified against ingested Parquet/DuckDB).
+2. Wire up compare/reports/download pages and integrate into homepage nav — **routes exist at `/api/compare?...`, `/reports`, `/downloads`**.
+3. Add GitHub Actions CI/CD pipeline for ingestion validation.
+4. Prepare deployment configuration for Render free tier.
+5. Benchmark query performance under Render free-tier constraints (K10).
+6. Execute RI outlier pilot run (273 records, 2023 Q1 Emergency, Location of Service = 'RI') and produce ranked outlier table.
+7. Develop ≥5 new validation scenarios from outlier/error detection category (VALIDATION.md).
+8. Re-run parameterized award-outlier detector nationally (all states/CBSAs) once data is ready.
+9. Obtain final sign-off on core functionality before public launch.
+10. Fix broken routes: `/compare`, `/reports`, `/downloads` — resolved by integrating the analytics engine.
 
 ---
 
 **File location:** `/workspaces/app/PROGRESS.md`
-**Last updated:** 2026-12-20
-**Version:** 1.1 (revised to reflect human-test deficiencies)
+**Last updated:** 2026-12-21
+**Version:** 1.2 (Phase III-B task 02: analytics engine integration)

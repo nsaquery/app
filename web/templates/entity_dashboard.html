@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}Entity Dashboard{% endblock %}
+{% block content %}
+<section class="entity-dashboard">
+  <h1>{{ entity_name }}</h1>
+  <p>Entity type: <strong>{{ entity_type | replace('_', ' ') | title }}</strong></p>
+  <p>Reporting period: <strong>{{ period }}</strong></p>
+
+  {% if dashboard.error %}
+    <div class="error-message">
+      <p>{{ dashboard.error }}</p>
+    </div>
+  {% else %}
+  <section class="dashboard-stats">
+    <div class="row">
+      <div class="stat-card">
+        <h3>Total Disputes</h3>
+        <p>{{ dashboard.total_disputes }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Distinct Locations</h3>
+        <p>{{ dashboard.distinct_locations }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Distinct Service Codes</h3>
+        <p>{{ dashboard.distinct_service_codes }}</p>
+      </div>
+      {% if entity_type == 'provider' %}
+      <div class="stat-card">
+        <h3>Win Rate (Provider-favorable)</h3>
+        <p>{{ dashboard.win_rate }}%</p>
+        <small>Out of {{ dashboard.total_disputes }} dispute line items</small>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="dashboard-outcomes">
+    <h2>Determination Outcomes</h2>
+    {% if dashboard.outcomes %}
+    <table>
+      <thead>
+        <tr>
+          <th>Outcome</th>
+          <th>Count</th>
+          <th>Percent of Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for outcome, cnt in dashboard.outcomes.items() %}
+        <tr>
+          <td>{{ outcome }}</td>
+          <td>{{ cnt }}</td>
+          <td>{{ (cnt / dashboard.total_disputes * 100) | round(1) }}%</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>No outcome data available for this entity.</p>
+    {% endif %}
+  </section>
+
+  <section class="dashboard-breakdowns">
+    <h2>Geographic Breakdown (Top 10)</h2>
+    {% if dashboard.top_locations %}
+    <table>
+      <thead>
+        <tr>
+          <th>Location of Service</th>
+          <th>Dispute Count</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for loc, cnt in dashboard.top_locations %}
+        <tr>
+          <td>{{ loc }}</td>
+          <td>{{ cnt }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>No location data available for this entity.</p>
+    {% endif %}
+
+    <h2>Service Category Breakdown (Top 10)</h2>
+    {% if dashboard.top_services %}
+    <table>
+      <thead>
+        <tr>
+          <th>Type of Service Code</th>
+          <th>Dispute Count</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for svc, cnt in dashboard.top_services %}
+        <tr>
+          <td>{{ svc }}</td>
+          <td>{{ cnt }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>No service category data available for this entity.</p>
+    {% endif %}
+  </section>
+
+  <section class="financial-note">
+    <h2>Financial Statistics Limitation</h2>
+    <p>The CMS IDR Public Use Files link offer and QPA financial fields to dispute line items, but do not include entity-level financial attribution beyond what is visible in individual records. Financial offer distributions, QPA statistics, and payment-to-QPA ratios are shown at the record level in Explore search results, not aggregated here, unless a verified linkage exists.</p>
+    <p><strong>Note:</strong> IDRE Compensation figures are available in the source data and shown per record. No attempt is made to sum compensation across records for an entity, as the PUF documentation does not verify that this aggregation is meaningful.</p>
+  </section>
+
+  <section class="export-actions">
+    <a href="/api/export?type=emergency&period={{ period | urlencode }}" class="btn-secondary">Export CSV (Emergency table, {{ period }})</a>
+    <a href="/api/excel?type=emergency&period={{ period | urlencode }}" class="btn-secondary">Export Excel (Emergency table, {{ period }})</a>
+  </section>
+  {% endif %}
+</section>
+
+<footer class="footer">
+  <div class="footer-content">
+    <p>Federal Independent Dispute Resolution Data Query Tool — Entity Dashboard</p>
+  </div>
+</footer>
+{% endblock %}
